@@ -1,0 +1,5 @@
+node_modules/
+build/
+.spoil/
+.DS_Store
+*.tgz

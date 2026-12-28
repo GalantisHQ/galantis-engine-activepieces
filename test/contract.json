@@ -1,0 +1,8289 @@
+{
+ "from": "The API of Galantis Engine: the operations and events this app uses",
+ "error": "Error",
+ "operations": {
+  "blockRecipient": {
+   "method": "POST",
+   "path": "/suppressions",
+   "scope": "consent:write",
+   "headers": {
+    "Idempotency-Key": true
+   },
+   "needs": [],
+   "query": {
+    "environment": {
+     "type": "string",
+     "enum": [
+      "production",
+      "sandbox"
+     ]
+    }
+   },
+   "body": {
+    "$ref": "#/$defs/BlockRecipientRequest"
+   },
+   "responses": {
+    "200": {
+     "$ref": "#/$defs/StandingSuppression"
+    },
+    "201": {
+     "$ref": "#/$defs/StandingSuppression"
+    }
+   }
+  },
+  "cancelMessage": {
+   "method": "POST",
+   "path": "/messages/{id}/cancel",
+   "scope": "messages:send",
+   "headers": {
+    "Idempotency-Key": true
+   },
+   "needs": [],
+   "query": {
+    "environment": {
+     "type": "string",
+     "enum": [
+      "production",
+      "sandbox"
+     ]
+    }
+   },
+   "body": null,
+   "responses": {
+    "200": {
+     "$ref": "#/$defs/MessageCanceled"
+    }
+   }
+  },
+  "createWebhookEndpoint": {
+   "method": "POST",
+   "path": "/webhook-endpoints",
+   "scope": "webhooks:manage",
+   "headers": {
+    "Idempotency-Key": true
+   },
+   "needs": [],
+   "query": {
+    "environment": {
+     "type": "string",
+     "enum": [
+      "production",
+      "sandbox"
+     ]
+    }
+   },
+   "body": {
+    "$ref": "#/$defs/WebhookEndpointCreateRequest"
+   },
+   "responses": {
+    "201": {
+     "$ref": "#/$defs/IssuedWebhookEndpoint"
+    }
+   }
+  },
+  "deleteWebhookEndpoint": {
+   "method": "DELETE",
+   "path": "/webhook-endpoints/{id}",
+   "scope": "webhooks:manage",
+   "headers": {
+    "Idempotency-Key": true
+   },
+   "needs": [],
+   "query": {
+    "environment": {
+     "type": "string",
+     "enum": [
+      "production",
+      "sandbox"
+     ]
+    }
+   },
+   "body": null,
+   "responses": {
+    "204": null
+   }
+  },
+  "getCurrentCredential": {
+   "method": "GET",
+   "path": "/auth/credential",
+   "scope": null,
+   "headers": {},
+   "needs": [],
+   "query": {},
+   "body": null,
+   "responses": {
+    "200": {
+     "$ref": "#/$defs/CurrentCredential"
+    }
+   }
+  },
+  "listContacts": {
+   "method": "GET",
+   "path": "/contacts",
+   "scope": "contacts:read",
+   "headers": {},
+   "needs": [],
+   "query": {
+    "environment": {
+     "type": "string",
+     "enum": [
+      "production",
+      "sandbox"
+     ]
+    },
+    "page": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "per_page": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 100
+    },
+    "q": {
+     "type": "string",
+     "maxLength": 100
+    },
+    "sort": {
+     "type": "string",
+     "enum": [
+      "full_name",
+      "-full_name",
+      "country",
+      "-country",
+      "updated_at",
+      "-updated_at",
+      "created_at",
+      "-created_at"
+     ]
+    },
+    "filter": {
+     "type": "object",
+     "properties": {
+      "country": {
+       "type": "string"
+      },
+      "updated_from": {
+       "type": "string",
+       "format": "date-time"
+      },
+      "updated_to": {
+       "type": "string",
+       "format": "date-time"
+      }
+     },
+     "additionalProperties": {
+      "type": "string"
+     }
+    }
+   },
+   "body": null,
+   "responses": {
+    "200": {
+     "$ref": "#/$defs/ContactList"
+    }
+   }
+  },
+  "listEvents": {
+   "method": "GET",
+   "path": "/events",
+   "scope": "events:read",
+   "headers": {},
+   "needs": [],
+   "query": {
+    "cursor": {
+     "type": "string",
+     "maxLength": 500
+    },
+    "limit": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 200
+    },
+    "name": {
+     "type": "string",
+     "enum": [
+      "message.received",
+      "message.sent",
+      "message.delivered",
+      "message.read",
+      "message.played",
+      "message.failed",
+      "consent.preference_changed",
+      "channel_account.health_changed",
+      "commerce.customer.upserted",
+      "commerce.order.created",
+      "commerce.order.cancelled",
+      "commerce.order.fulfilled",
+      "commerce.order.refunded",
+      "commerce.order.returned",
+      "commerce.checkout.abandoned",
+      "commerce.shop.uninstalled",
+      "commerce.shop.installed",
+      "commerce.shop.redacted",
+      "commerce.shop.disconnected",
+      "commerce.order.paid",
+      "commerce.order.updated",
+      "commerce.shop.updated",
+      "commerce.customer.email_consent_changed",
+      "commerce.inventory.changed",
+      "commerce.inventory.restocked",
+      "commerce.variant.price_dropped",
+      "commerce.review.created",
+      "commerce.review.updated",
+      "template.status_changed",
+      "template.category_changed",
+      "billing.subscription.changed",
+      "billing.payment.failed",
+      "billing.charge.confirmed",
+      "identity.organization.registered",
+      "message.media.lost",
+      "flow.completed",
+      "flow.endpoint_health_observed",
+      "commerce.order_intent.received",
+      "contact.signed_up",
+      "contact.list.joined",
+      "contact.list.left",
+      "segment.entered",
+      "segment.exited",
+      "contact.date_reached",
+      "approval_request.created",
+      "approval_request.done",
+      "approval_request.declined",
+      "approval_request.expired",
+      "approval_request.closed",
+      "approval_request.failed",
+      "commerce.product.viewed",
+      "commerce.product.added_to_cart",
+      "consent.granted",
+      "message.refused",
+      "message.canceled",
+      "message.bounced",
+      "message.complained",
+      "message.delivery_delayed",
+      "suppression.added",
+      "suppression.removed",
+      "domain.verified",
+      "message.clicked"
+     ]
+    },
+    "occurred_after": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "contact_id": {
+     "type": "string",
+     "format": "uuid"
+    }
+   },
+   "body": null,
+   "responses": {
+    "200": {
+     "$ref": "#/$defs/EventList"
+    }
+   }
+  },
+  "listMessages": {
+   "method": "GET",
+   "path": "/messages",
+   "scope": "messages:read",
+   "headers": {},
+   "needs": [],
+   "query": {
+    "environment": {
+     "type": "string",
+     "enum": [
+      "production",
+      "sandbox"
+     ]
+    },
+    "cursor": {
+     "type": "string",
+     "maxLength": 500
+    },
+    "limit": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 200
+    },
+    "to": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 320
+    },
+    "status": {
+     "$ref": "#/$defs/SentMessageStatus"
+    },
+    "channel": {
+     "$ref": "#/$defs/MessageChannel"
+    },
+    "category": {
+     "type": "string",
+     "enum": [
+      "marketing",
+      "transactional",
+      "authentication"
+     ]
+    },
+    "credential_id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "ai_app_grant_id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "request_id": {
+     "type": "string",
+     "maxLength": 128
+    },
+    "batch_id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "template_id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "subject": {
+     "type": "string",
+     "minLength": 3,
+     "maxLength": 200
+    },
+    "tag": {
+     "type": "string",
+     "maxLength": 129
+    },
+    "since": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "until": {
+     "type": "string",
+     "format": "date-time"
+    }
+   },
+   "body": null,
+   "responses": {
+    "200": {
+     "$ref": "#/$defs/SentMessageList"
+    }
+   }
+  },
+  "listReceivedMessages": {
+   "method": "GET",
+   "path": "/messages/received",
+   "scope": "conversations:read",
+   "headers": {},
+   "needs": [],
+   "query": {
+    "environment": {
+     "type": "string",
+     "enum": [
+      "production",
+      "sandbox"
+     ]
+    },
+    "cursor": {
+     "type": "string",
+     "maxLength": 500
+    },
+    "limit": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 200
+    },
+    "channel": {
+     "type": "string",
+     "enum": [
+      "whatsapp",
+      "email"
+     ]
+    },
+    "from": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 320
+    },
+    "to": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 320
+    },
+    "channel_account_id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "in_reply_to": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "since": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "until": {
+     "type": "string",
+     "format": "date-time"
+    }
+   },
+   "body": null,
+   "responses": {
+    "200": {
+     "$ref": "#/$defs/ReceivedMessageList"
+    }
+   }
+  },
+  "listSendingDomains": {
+   "method": "GET",
+   "path": "/sending-domains",
+   "scope": "sender_identities:read",
+   "headers": {},
+   "needs": [],
+   "query": {},
+   "body": null,
+   "responses": {
+    "200": {
+     "$ref": "#/$defs/SendingDomainList"
+    }
+   }
+  },
+  "listSendingNumbers": {
+   "method": "GET",
+   "path": "/sending-numbers",
+   "scope": "connections:read",
+   "headers": {},
+   "needs": [],
+   "query": {},
+   "body": null,
+   "responses": {
+    "200": {
+     "$ref": "#/$defs/SendingNumberList"
+    }
+   }
+  },
+  "listTemplates": {
+   "method": "GET",
+   "path": "/templates",
+   "scope": "templates:read",
+   "headers": {
+    "X-Galantis-Client-Capabilities": false
+   },
+   "needs": [],
+   "query": {
+    "environment": {
+     "type": "string",
+     "enum": [
+      "production",
+      "sandbox"
+     ]
+    },
+    "status": {
+     "$ref": "#/$defs/TemplateStatus"
+    },
+    "language": {
+     "type": "string",
+     "maxLength": 32,
+     "pattern": "^[a-z]{2,3}(_[A-Z]{2})?$"
+    },
+    "category": {
+     "$ref": "#/$defs/TemplateCategory"
+    },
+    "details_unfinished": {
+     "type": "boolean",
+     "enum": [
+      true
+     ]
+    },
+    "sort": {
+     "type": "string",
+     "enum": [
+      "name",
+      "newest"
+     ]
+    },
+    "languages": {
+     "type": "string",
+     "enum": [
+      "all",
+      "workspace"
+     ]
+    }
+   },
+   "body": null,
+   "responses": {
+    "200": {
+     "$ref": "#/$defs/TemplateList"
+    }
+   }
+  },
+  "sendMessage": {
+   "method": "POST",
+   "path": "/messages",
+   "scope": "messages:send",
+   "headers": {
+    "Idempotency-Key": false
+   },
+   "needs": [],
+   "query": {},
+   "body": {
+    "$ref": "#/$defs/MessageSendRequest"
+   },
+   "responses": {
+    "201": {
+     "$ref": "#/$defs/MessageSendScheduled"
+    },
+    "202": {
+     "$ref": "#/$defs/MessageSendResult"
+    }
+   }
+  },
+  "showContact": {
+   "method": "GET",
+   "path": "/contacts/{id}",
+   "scope": "contacts:read",
+   "headers": {},
+   "needs": [],
+   "query": {
+    "environment": {
+     "type": "string",
+     "enum": [
+      "production",
+      "sandbox"
+     ]
+    }
+   },
+   "body": null,
+   "responses": {
+    "200": {
+     "$ref": "#/$defs/ContactDetail"
+    }
+   }
+  },
+  "showEvent": {
+   "method": "GET",
+   "path": "/events/{id}",
+   "scope": "events:read",
+   "headers": {},
+   "needs": [],
+   "query": {
+    "environment": {
+     "type": "string",
+     "enum": [
+      "production",
+      "sandbox"
+     ]
+    }
+   },
+   "body": null,
+   "responses": {
+    "200": {
+     "$ref": "#/$defs/Event"
+    }
+   }
+  },
+  "showMessageTimeline": {
+   "method": "GET",
+   "path": "/messages/{id}/timeline",
+   "scope": "messages:read",
+   "headers": {},
+   "needs": [],
+   "query": {
+    "environment": {
+     "type": "string",
+     "enum": [
+      "production",
+      "sandbox"
+     ]
+    }
+   },
+   "body": null,
+   "responses": {
+    "200": {
+     "$ref": "#/$defs/SentMessageTimeline"
+    }
+   }
+  },
+  "showReceivedMessage": {
+   "method": "GET",
+   "path": "/messages/received/{id}",
+   "scope": "conversations:read",
+   "headers": {},
+   "needs": [],
+   "query": {
+    "environment": {
+     "type": "string",
+     "enum": [
+      "production",
+      "sandbox"
+     ]
+    }
+   },
+   "body": null,
+   "responses": {
+    "200": {
+     "$ref": "#/$defs/ReceivedMessageDetail"
+    }
+   }
+  },
+  "showSuppression": {
+   "method": "GET",
+   "path": "/suppressions/{address}",
+   "scope": "consent:read",
+   "headers": {},
+   "needs": [],
+   "query": {
+    "environment": {
+     "type": "string",
+     "enum": [
+      "production",
+      "sandbox"
+     ]
+    }
+   },
+   "body": null,
+   "responses": {
+    "200": {
+     "$ref": "#/$defs/AddressSuppressions"
+    }
+   }
+  },
+  "showTemplate": {
+   "method": "GET",
+   "path": "/templates/{id}",
+   "scope": "templates:read",
+   "headers": {
+    "X-Galantis-Client-Capabilities": false
+   },
+   "needs": [],
+   "query": {
+    "environment": {
+     "type": "string",
+     "enum": [
+      "production",
+      "sandbox"
+     ]
+    }
+   },
+   "body": null,
+   "responses": {
+    "200": {
+     "$ref": "#/$defs/TemplateDetail"
+    }
+   }
+  }
+ },
+ "events": {
+  "message.bounced.v1": {
+   "$ref": "#/$defs/WebhookPayloadMessageBouncedV1"
+  },
+  "message.clicked.v1": {
+   "$ref": "#/$defs/WebhookPayloadMessageClickedV1"
+  },
+  "message.complained.v1": {
+   "$ref": "#/$defs/WebhookPayloadMessageComplainedV1"
+  },
+  "message.delivered.v1": {
+   "$ref": "#/$defs/WebhookPayloadMessageDeliveredV1"
+  },
+  "message.delivered.v2": {
+   "$ref": "#/$defs/WebhookPayloadMessageDeliveredV2"
+  },
+  "message.failed.v1": {
+   "$ref": "#/$defs/WebhookPayloadMessageFailedV1"
+  },
+  "message.failed.v2": {
+   "$ref": "#/$defs/WebhookPayloadMessageFailedV2"
+  },
+  "message.received.v2": {
+   "$ref": "#/$defs/WebhookPayloadMessageReceivedV2"
+  },
+  "message.received.v3": {
+   "$ref": "#/$defs/WebhookPayloadMessageReceivedV3"
+  },
+  "message.refused.v1": {
+   "$ref": "#/$defs/WebhookPayloadMessageRefusedV1"
+  }
+ },
+ "$defs": {
+  "AddressSuppressions": {
+   "type": "object",
+   "required": [
+    "address",
+    "suppressed",
+    "entries"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "address": {
+     "type": "string"
+    },
+    "suppressed": {
+     "type": "boolean"
+    },
+    "entries": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/StandingSuppression"
+     }
+    }
+   }
+  },
+  "ApiScope": {
+   "type": "string",
+   "enum": [
+    "contacts:read",
+    "contacts:write",
+    "contacts:erase",
+    "consent:read",
+    "consent:write",
+    "conversations:read",
+    "conversations:write",
+    "messages:read",
+    "messages:send",
+    "templates:read",
+    "templates:write",
+    "flows:read",
+    "flows:write",
+    "events:read",
+    "events:write",
+    "conversions:write",
+    "campaigns:read",
+    "campaigns:write",
+    "automations:read",
+    "automations:write",
+    "analytics:read",
+    "webhooks:read",
+    "webhooks:manage",
+    "developer:read",
+    "connections:read",
+    "billing:read",
+    "projects:read",
+    "projects:write",
+    "commerce:read",
+    "commerce:write",
+    "sender_identities:read",
+    "sender_identities:manage",
+    "sign_up_forms:read",
+    "sign_up_forms:manage"
+   ]
+  },
+  "AutomationStarterKey": {
+   "type": "string",
+   "enum": [
+    "abandoned_checkout",
+    "recommend_after_order",
+    "reorder_reminder"
+   ]
+  },
+  "BlockRecipientRequest": {
+   "type": "object",
+   "required": [
+    "address"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "address": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 254
+    },
+    "channel": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "whatsapp",
+      "sms",
+      "email",
+      null
+     ]
+    },
+    "scope": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "channel",
+      "topic",
+      null
+     ]
+    },
+    "topic": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "marketing",
+      null
+     ]
+    },
+    "note": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 500
+    }
+   }
+  },
+  "CarouselCard": {
+   "type": "object",
+   "required": [
+    "header_format",
+    "body_text",
+    "buttons"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "header_format": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "body_text": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "buttons": {
+     "type": "array",
+     "maxItems": 2,
+     "items": {
+      "$ref": "#/$defs/CarouselCardButton"
+     }
+    },
+    "media_asset_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uuid"
+    },
+    "picture_preview": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplatePicturePreview"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   }
+  },
+  "CarouselCardButton": {
+   "type": "object",
+   "required": [
+    "kind",
+    "label"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "type": "string"
+    },
+    "label": {
+     "type": "string"
+    },
+    "url": {
+     "type": "string"
+    },
+    "phone_number": {
+     "type": "string"
+    }
+   }
+  },
+  "CarouselComponent": {
+   "type": "object",
+   "required": [
+    "cards"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "cards": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 10,
+     "items": {
+      "$ref": "#/$defs/CarouselCard"
+     }
+    }
+   }
+  },
+  "Channel": {
+   "type": "string",
+   "enum": [
+    "whatsapp"
+   ]
+  },
+  "ChannelAccountLiveness": {
+   "type": "string",
+   "enum": [
+    "live",
+    "not_live"
+   ]
+  },
+  "CommerceComponents": {
+   "type": "object",
+   "required": [
+    "carousel",
+    "product_reference",
+    "product_button_label",
+    "catalog_button_label",
+    "multi_product",
+    "copy_code",
+    "states_location_header"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "carousel": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/CarouselComponent"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "product_reference": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "product_button_label": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "catalog_button_label": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "multi_product": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/MultiProductButton"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "copy_code": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "states_location_header": {
+     "type": "boolean"
+    },
+    "limited_time_offer": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/LimitedTimeOffer"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "verification_code": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/VerificationCode"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "product_cards": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/ProductCards"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   }
+  },
+  "CommerceMoney": {
+   "type": "object",
+   "required": [
+    "minor",
+    "currency"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "minor": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "currency": {
+     "type": "string",
+     "enum": [
+      "AED",
+      "AFN",
+      "ALL",
+      "AMD",
+      "AOA",
+      "ARS",
+      "AUD",
+      "AWG",
+      "AZN",
+      "BAM",
+      "BBD",
+      "BDT",
+      "BHD",
+      "BIF",
+      "BMD",
+      "BND",
+      "BOB",
+      "BRL",
+      "BSD",
+      "BTN",
+      "BWP",
+      "BYN",
+      "BZD",
+      "CAD",
+      "CDF",
+      "CHF",
+      "CLP",
+      "CNY",
+      "COP",
+      "CRC",
+      "CUP",
+      "CVE",
+      "CZK",
+      "DJF",
+      "DKK",
+      "DOP",
+      "DZD",
+      "EGP",
+      "ERN",
+      "ETB",
+      "EUR",
+      "FJD",
+      "FKP",
+      "GBP",
+      "GEL",
+      "GHS",
+      "GIP",
+      "GMD",
+      "GNF",
+      "GTQ",
+      "GYD",
+      "HKD",
+      "HNL",
+      "HTG",
+      "HUF",
+      "IDR",
+      "ILS",
+      "INR",
+      "IQD",
+      "IRR",
+      "ISK",
+      "JMD",
+      "JOD",
+      "JPY",
+      "KES",
+      "KGS",
+      "KHR",
+      "KMF",
+      "KPW",
+      "KRW",
+      "KWD",
+      "KYD",
+      "KZT",
+      "LAK",
+      "LBP",
+      "LKR",
+      "LRD",
+      "LSL",
+      "LYD",
+      "MAD",
+      "MDL",
+      "MGA",
+      "MKD",
+      "MMK",
+      "MNT",
+      "MOP",
+      "MRU",
+      "MUR",
+      "MVR",
+      "MWK",
+      "MXN",
+      "MYR",
+      "MZN",
+      "NAD",
+      "NGN",
+      "NIO",
+      "NOK",
+      "NPR",
+      "NZD",
+      "OMR",
+      "PAB",
+      "PEN",
+      "PGK",
+      "PHP",
+      "PKR",
+      "PLN",
+      "PYG",
+      "QAR",
+      "RON",
+      "RSD",
+      "RUB",
+      "RWF",
+      "SAR",
+      "SBD",
+      "SCR",
+      "SDG",
+      "SEK",
+      "SGD",
+      "SHP",
+      "SLE",
+      "SOS",
+      "SRD",
+      "SSP",
+      "STN",
+      "SYP",
+      "SZL",
+      "THB",
+      "TJS",
+      "TMT",
+      "TND",
+      "TOP",
+      "TRY",
+      "TTD",
+      "TWD",
+      "TZS",
+      "UAH",
+      "UGX",
+      "USD",
+      "UYU",
+      "UZS",
+      "VES",
+      "VND",
+      "VUV",
+      "WST",
+      "XAF",
+      "XCD",
+      "XCG",
+      "XOF",
+      "XPF",
+      "YER",
+      "ZAR",
+      "ZMW",
+      "ZWG"
+     ]
+    }
+   }
+  },
+  "ConsentPendingReview": {
+   "type": "object",
+   "required": [
+    "recorded_at",
+    "source"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "recorded_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "source": {
+     "$ref": "#/$defs/ConsentSource"
+    }
+   }
+  },
+  "ConsentSource": {
+   "type": "string",
+   "enum": [
+    "inbound_keyword",
+    "import",
+    "api",
+    "merchant_manual",
+    "shopify",
+    "automation",
+    "storefront",
+    "preference_centre",
+    "inbound_reply",
+    "form",
+    "staff_appended_evidence",
+    "provider_report",
+    "provider_preference",
+    "sandbox_seed",
+    "inbound_message",
+    "commerce_platform"
+   ]
+  },
+  "ConsentTopic": {
+   "type": "string",
+   "enum": [
+    "marketing",
+    "order_updates",
+    "shipping_updates",
+    "back_in_stock",
+    "price_drop",
+    "appointments",
+    "review_requests",
+    "support",
+    "compliance"
+   ]
+  },
+  "Contact": {
+   "type": "object",
+   "required": [
+    "id",
+    "environment",
+    "first_name",
+    "last_name",
+    "display_name",
+    "country",
+    "locale",
+    "timezone",
+    "source",
+    "whatsapp",
+    "fields",
+    "archived_at",
+    "merged_into",
+    "created_at",
+    "updated_at"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "environment": {
+     "type": "string",
+     "enum": [
+      "production",
+      "sandbox"
+     ]
+    },
+    "first_name": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 100
+    },
+    "last_name": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 100
+    },
+    "country": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^[A-Z]{2}$"
+    },
+    "locale": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 10
+    },
+    "timezone": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 64
+    },
+    "display_name": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "source": {
+     "$ref": "#/$defs/IdentitySource"
+    },
+    "acquired_from": {
+     "$ref": "#/$defs/ContactAcquiredFrom"
+    },
+    "identity": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/ContactShownIdentity"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "whatsapp": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/ContactWhatsappIdentity"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "fields": {
+     "type": "object",
+     "additionalProperties": true,
+     "propertyNames": {
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+     }
+    },
+    "marketing_consent": {
+     "$ref": "#/$defs/MarketingConsent"
+    },
+    "exclusion": {
+     "$ref": "#/$defs/ContactExclusion"
+    },
+    "archived_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "merged_into": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uuid"
+    },
+    "created_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "updated_at": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "ContactAcquiredFrom": {
+   "type": "object",
+   "required": [
+    "kind"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "$ref": "#/$defs/ContactAcquisitionKind"
+    },
+    "ad": {
+     "$ref": "#/$defs/ContactAcquiredFromAd"
+    },
+    "at": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "ContactAcquiredFromAd": {
+   "type": "object",
+   "required": [
+    "id",
+    "name",
+    "headline"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "name": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "headline": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "ContactAcquisitionKind": {
+   "type": "string",
+   "enum": [
+    "ad",
+    "none"
+   ]
+  },
+  "ContactDetail": {
+   "type": "object",
+   "required": [
+    "id",
+    "environment",
+    "first_name",
+    "last_name",
+    "display_name",
+    "country",
+    "locale",
+    "timezone",
+    "source",
+    "identities",
+    "identity_refusals",
+    "fields",
+    "merged_into",
+    "archived_at",
+    "created_at",
+    "updated_at"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "environment": {
+     "type": "string",
+     "enum": [
+      "production",
+      "sandbox"
+     ]
+    },
+    "first_name": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 100
+    },
+    "last_name": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 100
+    },
+    "country": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^[A-Z]{2}$"
+    },
+    "locale": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 10
+    },
+    "timezone": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 64
+    },
+    "display_name": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "source": {
+     "$ref": "#/$defs/IdentitySource"
+    },
+    "acquired_from": {
+     "$ref": "#/$defs/ContactAcquiredFrom"
+    },
+    "identities": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ContactIdentity"
+     }
+    },
+    "identity_refusals": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ContactIdentityRefusal"
+     }
+    },
+    "fields": {
+     "type": "object",
+     "additionalProperties": true,
+     "propertyNames": {
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+     }
+    },
+    "merged_into": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uuid"
+    },
+    "archived_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "created_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "updated_at": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "ContactExclusion": {
+   "type": "object",
+   "required": [
+    "active",
+    "record_id"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "active": {
+     "type": "boolean"
+    },
+    "record_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uuid"
+    }
+   }
+  },
+  "ContactIdentity": {
+   "type": "object",
+   "required": [
+    "id",
+    "type",
+    "external_system",
+    "display_value",
+    "normalized_value",
+    "is_active",
+    "verified_at",
+    "first_seen_at",
+    "last_seen_at"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "type": {
+     "$ref": "#/$defs/ContactIdentityType"
+    },
+    "external_system": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "display_value": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "normalized_value": {
+     "type": "string"
+    },
+    "display_number": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "is_active": {
+     "type": "boolean"
+    },
+    "verified_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "first_seen_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "last_seen_at": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "ContactIdentityRefusal": {
+   "type": "object",
+   "required": [
+    "type",
+    "code",
+    "message",
+    "removed_at",
+    "refused_at"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "$ref": "#/$defs/ContactIdentityType"
+    },
+    "code": {
+     "$ref": "#/$defs/ContactIdentityRefusalCode"
+    },
+    "message": {
+     "type": "string"
+    },
+    "removed_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "refused_at": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "ContactIdentityRefusalCode": {
+   "type": "string",
+   "enum": [
+    "removed_by_a_member"
+   ]
+  },
+  "ContactIdentityType": {
+   "type": "string",
+   "enum": [
+    "whatsapp_phone",
+    "whatsapp_wa_id",
+    "whatsapp_bsuid",
+    "whatsapp_username",
+    "email",
+    "instagram_scoped_id",
+    "shopify_customer_id",
+    "external_id",
+    "anonymous_id",
+    "store_customer_id",
+    "phone"
+   ]
+  },
+  "ContactList": {
+   "type": "object",
+   "required": [
+    "data",
+    "meta"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "data": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Contact"
+     }
+    },
+    "meta": {
+     "$ref": "#/$defs/PageMeta"
+    }
+   }
+  },
+  "ContactShownIdentity": {
+   "type": "object",
+   "required": [
+    "channel",
+    "type",
+    "display_value"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "channel": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "whatsapp",
+      null
+     ]
+    },
+    "type": {
+     "$ref": "#/$defs/ContactIdentityType"
+    },
+    "display_value": {
+     "type": "string"
+    },
+    "display_number": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "ContactWhatsappIdentity": {
+   "type": "object",
+   "required": [
+    "type",
+    "display_value"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "$ref": "#/$defs/ContactIdentityType"
+    },
+    "display_value": {
+     "type": "string"
+    }
+   }
+  },
+  "CountedCopyRefusal": {
+   "type": "string",
+   "enum": [
+    "not_approved",
+    "no_link_to_count",
+    "link_per_contact",
+    "link_on_a_card",
+    "link_differs",
+    "added_meanwhile"
+   ]
+  },
+  "CurrentCredential": {
+   "type": "object",
+   "required": [
+    "scopes"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "scopes": {
+     "type": "array",
+     "uniqueItems": true,
+     "items": {
+      "$ref": "#/$defs/ApiScope"
+     }
+    },
+    "writes_available": {
+     "type": "boolean"
+    },
+    "modules": {
+     "type": "array",
+     "uniqueItems": true,
+     "items": {
+      "$ref": "#/$defs/EntitlementKey"
+     }
+    },
+    "environment": {
+     "type": "string",
+     "enum": [
+      "production",
+      "sandbox"
+     ]
+    },
+    "operations": {
+     "type": "array",
+     "uniqueItems": true,
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "EntitlementKey": {
+   "type": "string",
+   "enum": [
+    "ai.builder.enabled",
+    "ai.evaluator.enabled",
+    "ai.topic_semantics.enabled",
+    "inbox.enabled",
+    "campaigns.enabled",
+    "automations.enabled",
+    "judgeme",
+    "whatsapp.channel_accounts.max",
+    "back_in_stock",
+    "automations.flows.max",
+    "developer_platform.enabled",
+    "contacts.max",
+    "email.enabled"
+   ]
+  },
+  "Error": {
+   "type": "object",
+   "required": [
+    "error"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "error": {
+     "$ref": "#/$defs/ErrorBody"
+    }
+   }
+  },
+  "ErrorBody": {
+   "type": "object",
+   "required": [
+    "code",
+    "message",
+    "retryable",
+    "documentation_key",
+    "fix",
+    "docs_url",
+    "plan_url",
+    "details"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "code": {
+     "$ref": "#/$defs/ErrorCode"
+    },
+    "message": {
+     "type": "string"
+    },
+    "retryable": {
+     "type": "boolean"
+    },
+    "documentation_key": {
+     "type": "string"
+    },
+    "fix": {
+     "type": "string"
+    },
+    "docs_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "plan_url": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uri"
+    },
+    "details": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ErrorDetail"
+     }
+    }
+   }
+  },
+  "ErrorCode": {
+   "type": "string",
+   "enum": [
+    "malformed_request",
+    "validation_failed",
+    "unauthenticated",
+    "forbidden",
+    "not_found",
+    "method_not_allowed",
+    "conflict",
+    "payload_too_large",
+    "too_many_requests",
+    "service_unavailable",
+    "operation_reserved",
+    "internal_error"
+   ]
+  },
+  "ErrorDetail": {
+   "type": "object",
+   "required": [
+    "pointer",
+    "rule",
+    "message"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "pointer": {
+     "type": "string",
+     "format": "json-pointer"
+    },
+    "rule": {
+     "type": "string"
+    },
+    "subject": {
+     "type": "string"
+    },
+    "placeholder": {
+     "type": "string"
+    },
+    "approved": {
+     "type": "boolean"
+    },
+    "approval_state": {
+     "type": "string",
+     "enum": [
+      "pending",
+      "rejected",
+      "missing",
+      "words_changed",
+      "words_not_recorded",
+      "unknown"
+     ]
+    },
+    "limit": {
+     "type": "integer"
+    },
+    "current": {
+     "type": "integer"
+    },
+    "event_fields": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string"
+     }
+    },
+    "cause": {
+     "type": "string"
+    },
+    "withheld": {
+     "type": "boolean"
+    },
+    "limit_days": {
+     "type": "integer"
+    },
+    "wait_hours": {
+     "type": "integer"
+    },
+    "held_because": {
+     "type": "string",
+     "enum": [
+      "program_utility_floor_pending"
+     ]
+    },
+    "duplicate_of": {
+     "type": "string"
+    },
+    "tries_left": {
+     "type": "integer"
+    },
+    "new_link_mailed": {
+     "type": "boolean"
+    },
+    "account": {
+     "type": "string"
+    },
+    "address": {
+     "type": "string"
+    },
+    "fix": {
+     "type": "string"
+    },
+    "message": {
+     "type": "string"
+    }
+   }
+  },
+  "Event": {
+   "type": "object",
+   "required": [
+    "id",
+    "name",
+    "version",
+    "occurred_at",
+    "contact_id",
+    "data"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "name": {
+     "type": "string",
+     "enum": [
+      "message.received",
+      "message.sent",
+      "message.delivered",
+      "message.read",
+      "message.played",
+      "message.failed",
+      "consent.preference_changed",
+      "channel_account.health_changed",
+      "commerce.customer.upserted",
+      "commerce.order.created",
+      "commerce.order.cancelled",
+      "commerce.order.fulfilled",
+      "commerce.order.refunded",
+      "commerce.order.returned",
+      "commerce.checkout.abandoned",
+      "commerce.shop.uninstalled",
+      "commerce.shop.installed",
+      "commerce.shop.redacted",
+      "commerce.shop.disconnected",
+      "commerce.order.paid",
+      "commerce.order.updated",
+      "commerce.shop.updated",
+      "commerce.customer.email_consent_changed",
+      "commerce.inventory.changed",
+      "commerce.inventory.restocked",
+      "commerce.variant.price_dropped",
+      "commerce.review.created",
+      "commerce.review.updated",
+      "template.status_changed",
+      "template.category_changed",
+      "billing.subscription.changed",
+      "billing.payment.failed",
+      "billing.charge.confirmed",
+      "identity.organization.registered",
+      "message.media.lost",
+      "flow.completed",
+      "flow.endpoint_health_observed",
+      "commerce.order_intent.received",
+      "contact.signed_up",
+      "contact.list.joined",
+      "contact.list.left",
+      "segment.entered",
+      "segment.exited",
+      "contact.date_reached",
+      "approval_request.created",
+      "approval_request.done",
+      "approval_request.declined",
+      "approval_request.expired",
+      "approval_request.closed",
+      "approval_request.failed",
+      "commerce.product.viewed",
+      "commerce.product.added_to_cart",
+      "consent.granted",
+      "message.refused",
+      "message.canceled",
+      "message.bounced",
+      "message.complained",
+      "message.delivery_delayed",
+      "suppression.added",
+      "suppression.removed",
+      "domain.verified",
+      "message.clicked"
+     ]
+    },
+    "version": {
+     "type": "integer"
+    },
+    "occurred_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "contact_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uuid"
+    },
+    "data": {
+     "type": "object"
+    }
+   }
+  },
+  "EventDataMessageBouncedV1": {
+   "type": "object",
+   "required": [
+    "message_id",
+    "channel",
+    "bounce",
+    "bounced_at"
+   ],
+   "properties": {
+    "message_id": {
+     "type": "string"
+    },
+    "channel": {
+     "type": "string"
+    },
+    "bounce": {
+     "type": "string"
+    },
+    "bounced_at": {
+     "type": "string"
+    },
+    "tags": {
+     "type": "array"
+    },
+    "sent_with": {
+     "type": "string"
+    },
+    "recipient_role": {
+     "type": "string"
+    }
+   }
+  },
+  "EventDataMessageClickedV1": {
+   "type": "object",
+   "required": [
+    "message_id",
+    "channel",
+    "clicked_at",
+    "automatic",
+    "link"
+   ],
+   "properties": {
+    "message_id": {
+     "type": "string"
+    },
+    "channel": {
+     "type": "string"
+    },
+    "clicked_at": {
+     "type": "string"
+    },
+    "automatic": {
+     "type": "string"
+    },
+    "link": {
+     "type": "integer"
+    }
+   }
+  },
+  "EventDataMessageComplainedV1": {
+   "type": "object",
+   "required": [
+    "message_id",
+    "channel",
+    "complained_at"
+   ],
+   "properties": {
+    "message_id": {
+     "type": "string"
+    },
+    "channel": {
+     "type": "string"
+    },
+    "complained_at": {
+     "type": "string"
+    },
+    "tags": {
+     "type": "array"
+    },
+    "sent_with": {
+     "type": "string"
+    },
+    "recipient_role": {
+     "type": "string"
+    }
+   }
+  },
+  "EventDataMessageDeliveredV1": {
+   "type": "object",
+   "required": [
+    "provider_ts",
+    "connection_id",
+    "entry_index",
+    "change_index",
+    "item_index",
+    "status",
+    "message_id"
+   ],
+   "properties": {
+    "provider_message_id": {
+     "type": "string"
+    },
+    "provider_ts": {
+     "type": "integer"
+    },
+    "connection_id": {
+     "type": "string"
+    },
+    "entry_index": {
+     "type": "integer"
+    },
+    "change_index": {
+     "type": "integer"
+    },
+    "item_index": {
+     "type": "integer"
+    },
+    "status": {
+     "type": "string"
+    },
+    "message_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "EventDataMessageDeliveredV2": {
+   "type": "object",
+   "required": [
+    "message_id",
+    "channel",
+    "delivered_at"
+   ],
+   "properties": {
+    "message_id": {
+     "type": "string"
+    },
+    "channel": {
+     "type": "string"
+    },
+    "delivered_at": {
+     "type": "string"
+    },
+    "tags": {
+     "type": "array"
+    },
+    "sent_with": {
+     "type": "string"
+    },
+    "recipient_role": {
+     "type": "string"
+    }
+   }
+  },
+  "EventDataMessageFailedV1": {
+   "type": "object",
+   "required": [
+    "provider_ts",
+    "connection_id",
+    "entry_index",
+    "change_index",
+    "item_index",
+    "status",
+    "message_id"
+   ],
+   "properties": {
+    "provider_message_id": {
+     "type": "string"
+    },
+    "provider_ts": {
+     "type": "integer"
+    },
+    "connection_id": {
+     "type": "string"
+    },
+    "entry_index": {
+     "type": "integer"
+    },
+    "change_index": {
+     "type": "integer"
+    },
+    "item_index": {
+     "type": "integer"
+    },
+    "status": {
+     "type": "string"
+    },
+    "message_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "EventDataMessageFailedV2": {
+   "type": "object",
+   "required": [
+    "message_id",
+    "failure",
+    "failed_at",
+    "attempts"
+   ],
+   "properties": {
+    "message_id": {
+     "type": "string"
+    },
+    "failure": {
+     "type": "object"
+    },
+    "failed_at": {
+     "type": "string"
+    },
+    "attempts": {
+     "type": "integer"
+    }
+   }
+  },
+  "EventDataMessageReceivedV2": {
+   "type": "object",
+   "required": [
+    "raw_type",
+    "type",
+    "content",
+    "message_timestamp"
+   ],
+   "properties": {
+    "provider_message_id": {
+     "type": "string"
+    },
+    "raw_type": {
+     "type": "string"
+    },
+    "type": {
+     "type": "string"
+    },
+    "content": {
+     "type": "object",
+     "properties": {
+      "answered_message_id": {
+       "type": "string"
+      },
+      "replies_to": {
+       "type": "string"
+      },
+      "reacted_message_id": {
+       "type": "string"
+      },
+      "wa_id": {
+       "type": "string"
+      }
+     }
+    },
+    "message_timestamp": {
+     "type": "integer"
+    },
+    "display": {
+     "type": "object"
+    },
+    "references": {
+     "type": "object"
+    },
+    "errors": {
+     "type": "array"
+    }
+   }
+  },
+  "EventDataMessageReceivedV3": {
+   "type": "object",
+   "required": [
+    "channel",
+    "received_mail_id",
+    "route_id"
+   ],
+   "properties": {
+    "channel": {
+     "type": "string"
+    },
+    "received_mail_id": {
+     "type": "string"
+    },
+    "route_id": {
+     "type": "string"
+    },
+    "answers_message_id": {
+     "type": "string"
+    }
+   }
+  },
+  "EventDataMessageRefusedV1": {
+   "type": "object",
+   "required": [
+    "message_id",
+    "channel",
+    "category",
+    "gate",
+    "reason",
+    "refused_at"
+   ],
+   "properties": {
+    "message_id": {
+     "type": "string"
+    },
+    "channel": {
+     "type": "string"
+    },
+    "category": {
+     "type": "string"
+    },
+    "gate": {
+     "type": "string"
+    },
+    "reason": {
+     "type": "object"
+    },
+    "refused_at": {
+     "type": "string"
+    },
+    "request_id": {
+     "type": "string"
+    },
+    "tags": {
+     "type": "array"
+    },
+    "sent_with": {
+     "type": "string"
+    },
+    "recipient_role": {
+     "type": "string"
+    },
+    "refused_recipient": {
+     "type": "string"
+    }
+   }
+  },
+  "EventList": {
+   "type": "object",
+   "required": [
+    "data",
+    "meta"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "data": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Event"
+     }
+    },
+    "meta": {
+     "$ref": "#/$defs/EventListMeta"
+    }
+   }
+  },
+  "EventListMeta": {
+   "type": "object",
+   "required": [
+    "next_cursor"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "next_cursor": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "IdentitySource": {
+   "type": "string",
+   "enum": [
+    "inbound_webhook",
+    "import",
+    "api",
+    "signup",
+    "flow",
+    "provider_identity_update",
+    "request_contact_info",
+    "package_sync",
+    "storefront"
+   ]
+  },
+  "IssuedWebhookEndpoint": {
+   "type": "object",
+   "required": [
+    "secret",
+    "endpoint"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "secret": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "endpoint": {
+     "$ref": "#/$defs/WebhookEndpoint"
+    }
+   }
+  },
+  "LimitedTimeOffer": {
+   "type": "object",
+   "required": [
+    "headline",
+    "expires"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "headline": {
+     "type": "string",
+     "minLength": 1
+    },
+    "expires": {
+     "type": "boolean"
+    }
+   }
+  },
+  "MagicRecipient": {
+   "type": "string",
+   "enum": [
+    "wa:delivered",
+    "wa:read",
+    "wa:failed",
+    "wa:template-rejected",
+    "wa:24h-window-closed",
+    "wa:opted-out",
+    "wa:quiet-hours",
+    "delivered@test.galantisemail.com",
+    "bounced@test.galantisemail.com",
+    "complained@test.galantisemail.com",
+    "suppressed@test.galantisemail.com",
+    "reply@test.galantisemail.com"
+   ]
+  },
+  "MarketingConsent": {
+   "type": "object",
+   "required": [
+    "outcome",
+    "code"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "outcome": {
+     "$ref": "#/$defs/VerdictOutcome"
+    },
+    "code": {
+     "$ref": "#/$defs/VerdictCode"
+    },
+    "unliftable": {
+     "type": "boolean"
+    },
+    "withdrawn_for_number": {
+     "type": "boolean"
+    },
+    "suppressed_since": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "suppression_source": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/SuppressionSource"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "suppression_from_undone_merge": {
+     "type": "boolean"
+    },
+    "pending_review": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/ConsentPendingReview"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "for_its_number_only": {
+     "type": "object",
+     "required": [
+      "recorded_at",
+      "number"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "recorded_at": {
+       "type": "string",
+       "format": "date-time"
+      },
+      "number": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "MerchandisingRule": {
+   "type": "object",
+   "required": [
+    "kind"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "type": "string",
+     "enum": [
+      "best_sellers_7_days",
+      "best_sellers_30_days",
+      "worst_sellers",
+      "newest_arrivals",
+      "highest_discount",
+      "in_stock_only",
+      "collection_filter",
+      "tag_filter",
+      "price_range"
+     ]
+    },
+    "limit": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 30
+    },
+    "collections": {
+     "type": "array",
+     "maxItems": 50,
+     "items": {
+      "type": "string",
+      "maxLength": 255
+     }
+    },
+    "tags": {
+     "type": "array",
+     "maxItems": 50,
+     "items": {
+      "type": "string",
+      "maxLength": 255
+     }
+    },
+    "minimum_price": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/CommerceMoney"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "maximum_price": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/CommerceMoney"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   }
+  },
+  "MessageCanceled": {
+   "type": "object",
+   "required": [
+    "id",
+    "status",
+    "scheduled_at",
+    "canceled_at"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "canceled"
+     ]
+    },
+    "scheduled_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "canceled_at": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "MessageChannel": {
+   "type": "string",
+   "enum": [
+    "whatsapp",
+    "email"
+   ]
+  },
+  "MessageSendApproval": {
+   "type": "object",
+   "required": [
+    "id",
+    "expires_at",
+    "scheduled_at",
+    "review_url",
+    "message"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "expires_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "scheduled_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "review_url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "message": {
+     "type": "string"
+    }
+   }
+  },
+  "MessageSendCategory": {
+   "type": "string",
+   "enum": [
+    "marketing",
+    "transactional",
+    "authentication"
+   ]
+  },
+  "MessageSendChannelChoice": {
+   "type": "object",
+   "required": [
+    "picked",
+    "reason",
+    "skipped"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "picked": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/MessageChannel"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "reason": {
+     "$ref": "#/$defs/MessageSendChannelReason"
+    },
+    "skipped": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "channel",
+       "reason"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "channel": {
+        "$ref": "#/$defs/MessageChannel"
+       },
+       "reason": {
+        "$ref": "#/$defs/MessageSendRefusalReason"
+       }
+      }
+     }
+    }
+   }
+  },
+  "MessageSendChannelReason": {
+   "type": "string",
+   "enum": [
+    "named",
+    "first_lawful",
+    "no_lawful_channel",
+    "not_decided"
+   ]
+  },
+  "MessageSendDecision": {
+   "type": "object",
+   "required": [
+    "admitted",
+    "gate",
+    "reason",
+    "fix",
+    "docs_url",
+    "plan_url"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "admitted": {
+     "type": "boolean"
+    },
+    "gate": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/SendGate"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "reason": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/MessageSendRefusalReason"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "fix": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "docs_url": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uri"
+    },
+    "plan_url": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uri"
+    },
+    "country": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^[A-Z]{2}$"
+    }
+   }
+  },
+  "MessageSendFallback": {
+   "type": "object",
+   "required": [
+    "channel",
+    "to"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "to": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 320
+    },
+    "channel": {
+     "$ref": "#/$defs/MessageChannel"
+    },
+    "channel_account_id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "text": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 92160
+    },
+    "subject": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 255
+    },
+    "html": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 92160
+    },
+    "from": {
+     "type": "string",
+     "minLength": 1
+    },
+    "reply_to": {
+     "type": "string",
+     "minLength": 1
+    },
+    "media": {
+     "$ref": "#/$defs/MessageSendMedia"
+    },
+    "template": {
+     "type": "object",
+     "minProperties": 1,
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "name": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 512
+      },
+      "language": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 32
+      }
+     }
+    },
+    "content_item_version": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "variables": {
+     "type": "object",
+     "maxProperties": 64,
+     "propertyNames": {
+      "type": "string",
+      "pattern": "^send\\.[a-z0-9_]{1,64}$"
+     },
+     "additionalProperties": {
+      "type": [
+       "string",
+       "array"
+      ],
+      "maxLength": 1024,
+      "maxItems": 200,
+      "items": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "string",
+        "maxLength": 1024
+       }
+      }
+     }
+    }
+   }
+  },
+  "MessageSendIdempotency": {
+   "type": "object",
+   "required": [
+    "applied",
+    "honoured_until",
+    "fix"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "applied": {
+     "type": "boolean"
+    },
+    "honoured_until": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "fix": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "MessageSendMagicRecipient": {
+   "type": "object",
+   "required": [
+    "recipient",
+    "outcome",
+    "environment"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "recipient": {
+     "$ref": "#/$defs/MagicRecipient"
+    },
+    "outcome": {
+     "type": "string"
+    },
+    "environment": {
+     "type": "string",
+     "enum": [
+      "sandbox"
+     ]
+    }
+   }
+  },
+  "MessageSendMedia": {
+   "type": "object",
+   "required": [
+    "media_asset_id"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "media_asset_id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "caption": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 1024
+    },
+    "file_name": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 255
+    }
+   }
+  },
+  "MessageSendRefusalReason": {
+   "type": "string",
+   "enum": [
+    "automated_reply_bound_reached",
+    "availability_unknown",
+    "capability_unavailable",
+    "capability_unknown",
+    "cart_reply_ceiling_reached",
+    "catalog_absent",
+    "catalog_currency_mismatch",
+    "catalog_currency_unknown",
+    "catalog_degraded",
+    "catalog_item_currency_mismatch",
+    "catalog_item_currency_unknown",
+    "catalog_unknown",
+    "category_mismatch",
+    "channel_account_disconnected",
+    "channel_account_suspended",
+    "checkout_link_unavailable",
+    "commerce_cards_too_few",
+    "commerce_cart_ordering_on",
+    "commerce_part_incomplete",
+    "commerce_products_over_max",
+    "commerce_rule_empty",
+    "commerce_rule_unmatched",
+    "commerce_rule_unresolved",
+    "commerce_sections_empty",
+    "compliance_topic_reserved",
+    "connection_not_connected",
+    "consent_expired",
+    "consent_missing",
+    "consent_not_confirmed",
+    "consent_revoked",
+    "contact_archived",
+    "content_version_replaced",
+    "email_consent_for_another_address",
+    "email_kind_without_opt_in",
+    "engine_overage_cap_reached",
+    "engine_payment_held",
+    "engine_plan_limit_reached",
+    "engine_plan_terms_unstated",
+    "entitlement_expired",
+    "entitlement_limit_reached",
+    "entitlement_missing",
+    "entitlement_revoked",
+    "environment_mismatch",
+    "execution_not_owned",
+    "flow_archived",
+    "flow_endpoint_unsupported",
+    "flow_version_changed_outside",
+    "flow_version_not_published",
+    "flow_version_unknown",
+    "format_not_yet_sendable",
+    "frequency_cap_reached",
+    "jurisdiction_entry_missing",
+    "marketing_on_transactional_stream",
+    "media_unavailable",
+    "not_transactional",
+    "offer_send_unavailable",
+    "onboarding_sender_daily_limit",
+    "onboarding_sender_own_address_only",
+    "onboarding_sender_paused",
+    "product_ambiguous",
+    "product_excluded",
+    "product_unavailable",
+    "recipient_not_accepted",
+    "recipient_suppressed",
+    "send_origin_unknown",
+    "sender_identity_missing",
+    "sending_domain_unverified",
+    "service_reply_already_answered",
+    "service_reply_not_service_content",
+    "signup_ended",
+    "store_not_connected",
+    "template_authentication_unsendable",
+    "template_card_media_missing",
+    "template_detail_missing_from_start",
+    "template_flow_button_unread",
+    "template_header_media_missing",
+    "template_header_uncaptured",
+    "template_held_from_marketing",
+    "template_not_approved",
+    "template_offer_code_invalid",
+    "template_offer_expired",
+    "template_parameters_missing",
+    "template_send_requirement_unmet",
+    "template_title_too_long",
+    "template_title_unfilled",
+    "template_unknown",
+    "whatsapp_window_closed",
+    "workspace_sends_no_transactional_mail",
+    "approval_required"
+   ]
+  },
+  "MessageSendRequest": {
+   "type": "object",
+   "required": [
+    "to"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "to": {
+     "type": [
+      "string",
+      "array"
+     ],
+     "minLength": 1,
+     "maxLength": 320,
+     "minItems": 1,
+     "maxItems": 1,
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 320
+     }
+    },
+    "channel": {
+     "$ref": "#/$defs/MessageChannel"
+    },
+    "channel_account_id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "category": {
+     "$ref": "#/$defs/MessageSendCategory"
+    },
+    "text": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 92160
+    },
+    "subject": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 255
+    },
+    "html": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 92160
+    },
+    "from": {
+     "type": "string",
+     "minLength": 1
+    },
+    "reply_to": {
+     "type": "string",
+     "minLength": 1
+    },
+    "headers": {
+     "type": "object",
+     "maxProperties": 10,
+     "propertyNames": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,76}$"
+     },
+     "additionalProperties": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+     }
+    },
+    "tags": {
+     "type": "array",
+     "maxItems": 10,
+     "items": {
+      "type": "object",
+      "required": [
+       "name",
+       "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]{1,64}$"
+       },
+       "value": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]{1,64}$"
+       }
+      }
+     }
+    },
+    "attachments": {
+     "type": "array",
+     "maxItems": 20,
+     "items": {
+      "type": "object",
+      "required": [
+       "filename",
+       "content"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "filename": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 255
+       },
+       "content": {
+        "type": "string",
+        "minLength": 4,
+        "maxLength": 13333336
+       },
+       "content_type": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "content_id": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "maxLength": 128
+       }
+      }
+     }
+    },
+    "cc": {
+     "type": [
+      "string",
+      "array",
+      "null"
+     ],
+     "maxLength": 320,
+     "items": {
+      "type": "string",
+      "maxLength": 320
+     },
+     "maxItems": 10
+    },
+    "bcc": {
+     "type": [
+      "string",
+      "array",
+      "null"
+     ],
+     "maxLength": 320,
+     "items": {
+      "type": "string",
+      "maxLength": 320
+     },
+     "maxItems": 10
+    },
+    "media": {
+     "$ref": "#/$defs/MessageSendMedia"
+    },
+    "template": {
+     "type": "object",
+     "minProperties": 1,
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "name": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 512
+      },
+      "language": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 32
+      }
+     }
+    },
+    "content_item_version": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "variables": {
+     "type": "object",
+     "maxProperties": 64,
+     "propertyNames": {
+      "type": "string",
+      "pattern": "^send\\.[a-z0-9_]{1,64}$"
+     },
+     "additionalProperties": {
+      "type": [
+       "string",
+       "array"
+      ],
+      "maxLength": 1024,
+      "maxItems": 200,
+      "items": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "string",
+        "maxLength": 1024
+       }
+      }
+     }
+    },
+    "fallback": {
+     "$ref": "#/$defs/MessageSendFallback"
+    },
+    "scheduled_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "consent_basis": {
+     "type": "object",
+     "required": [
+      "consent_record_id"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "consent_record_id": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    }
+   }
+  },
+  "MessageSendResult": {
+   "type": "object",
+   "required": [
+    "id",
+    "status",
+    "channel",
+    "channel_account_id",
+    "channel_choice",
+    "decision",
+    "content_item_version",
+    "idempotency",
+    "magic_recipient"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "status": {
+     "$ref": "#/$defs/MessageSendStatus"
+    },
+    "channel": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/MessageChannel"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "channel_account_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uuid"
+    },
+    "channel_choice": {
+     "$ref": "#/$defs/MessageSendChannelChoice"
+    },
+    "decision": {
+     "$ref": "#/$defs/MessageSendDecision"
+    },
+    "approval": {
+     "$ref": "#/$defs/MessageSendApproval"
+    },
+    "content_item_version": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uuid"
+    },
+    "subject_from_text": {
+     "type": "boolean",
+     "enum": [
+      true
+     ]
+    },
+    "idempotency": {
+     "$ref": "#/$defs/MessageSendIdempotency"
+    },
+    "refused_recipient": {
+     "type": "string",
+     "pattern": "^/(to|cc/[0-9]+|bcc/[0-9]+)$"
+    },
+    "magic_recipient": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/MessageSendMagicRecipient"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   }
+  },
+  "MessageSendScheduled": {
+   "type": "object",
+   "required": [
+    "id",
+    "status",
+    "scheduled_at",
+    "content_item_version",
+    "idempotency",
+    "magic_recipient"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "scheduled"
+     ]
+    },
+    "scheduled_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "content_item_version": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uuid"
+    },
+    "subject_from_text": {
+     "type": "boolean",
+     "enum": [
+      true
+     ]
+    },
+    "idempotency": {
+     "$ref": "#/$defs/MessageSendIdempotency"
+    },
+    "magic_recipient": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/MessageSendMagicRecipient"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   }
+  },
+  "MessageSendStatus": {
+   "type": "string",
+   "enum": [
+    "queued",
+    "refused",
+    "waiting_for_approval"
+   ]
+  },
+  "MessageType": {
+   "type": "string",
+   "enum": [
+    "text",
+    "template",
+    "media",
+    "system",
+    "unsupported",
+    "unmodelled",
+    "interactive_reply",
+    "interactive",
+    "order",
+    "reaction",
+    "location",
+    "contact_card",
+    "email",
+    "unknown"
+   ]
+  },
+  "MultiProductButton": {
+   "type": "object",
+   "required": [
+    "label",
+    "sections"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "label": {
+     "type": "string"
+    },
+    "sections": {
+     "type": "array",
+     "maxItems": 10,
+     "items": {
+      "$ref": "#/$defs/ProductSection"
+     }
+    }
+   }
+  },
+  "OrderingInChannel": {
+   "type": "string",
+   "enum": [
+    "on",
+    "off",
+    "unknown"
+   ]
+  },
+  "PageMeta": {
+   "type": "object",
+   "required": [
+    "page",
+    "per_page",
+    "total",
+    "last_page"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "page": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "per_page": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 100
+    },
+    "total": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "last_page": {
+     "type": "integer",
+     "minimum": 1
+    }
+   }
+  },
+  "ProductCardStoreLink": {
+   "type": "object",
+   "required": [
+    "url",
+    "example"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "url": {
+     "type": "string"
+    },
+    "example": {
+     "type": "string"
+    }
+   }
+  },
+  "ProductCardTap": {
+   "type": "string",
+   "enum": [
+    "store_page",
+    "in_channel"
+   ]
+  },
+  "ProductCards": {
+   "type": "object",
+   "required": [
+    "card_tap",
+    "card_button_label"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "card_tap": {
+     "$ref": "#/$defs/ProductCardTap"
+    },
+    "card_button_label": {
+     "type": "string",
+     "minLength": 1
+    },
+    "store_link": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/ProductCardStoreLink"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   }
+  },
+  "ProductSection": {
+   "type": "object",
+   "required": [
+    "title",
+    "product_references",
+    "rule"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "title": {
+     "type": "string",
+     "maxLength": 24
+    },
+    "rule_unreadable": {
+     "type": "boolean"
+    },
+    "rule_collections": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "stored",
+       "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "stored": {
+        "type": "string"
+       },
+       "value": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "product_references": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "rule": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/MerchandisingRule"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   }
+  },
+  "ReceivedMessage": {
+   "type": "object",
+   "required": [
+    "id",
+    "channel",
+    "from",
+    "to",
+    "type",
+    "preview",
+    "opt_out",
+    "state",
+    "reply_window",
+    "in_reply_to",
+    "received_at"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "channel": {
+     "$ref": "#/$defs/MessageChannel"
+    },
+    "from": {
+     "type": "object",
+     "required": [
+      "address",
+      "name"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "address": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "name": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    },
+    "to": {
+     "type": "object",
+     "required": [
+      "address",
+      "channel_account_id"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "address": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "channel_account_id": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "format": "uuid"
+      }
+     }
+    },
+    "type": {
+     "$ref": "#/$defs/MessageType"
+    },
+    "preview": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 200
+    },
+    "opt_out": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    },
+    "state": {
+     "type": "string",
+     "enum": [
+      "accepted",
+      "receiving_budget_reached",
+      "too_large",
+      "virus_marked",
+      "virus_not_checked",
+      "unreadable",
+      "content_missing",
+      "not_stored",
+      "of_a_sign_up"
+     ]
+    },
+    "reply_window": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "required": [
+      "open",
+      "open_until"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "open": {
+       "type": "boolean"
+      },
+      "open_until": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "format": "date-time"
+      }
+     }
+    },
+    "in_reply_to": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uuid"
+    },
+    "received_at": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "ReceivedMessageDetail": {
+   "type": "object",
+   "required": [
+    "id",
+    "channel",
+    "from",
+    "to",
+    "type",
+    "preview",
+    "opt_out",
+    "state",
+    "reply_window",
+    "in_reply_to",
+    "received_at",
+    "content",
+    "provider_message_id",
+    "event_id",
+    "answers",
+    "webhook_deliveries",
+    "authentication",
+    "headers",
+    "attachments"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "channel": {
+     "$ref": "#/$defs/MessageChannel"
+    },
+    "from": {
+     "type": "object",
+     "required": [
+      "address",
+      "name"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "address": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "name": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    },
+    "to": {
+     "type": "object",
+     "required": [
+      "address",
+      "channel_account_id"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "address": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "channel_account_id": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "format": "uuid"
+      }
+     }
+    },
+    "type": {
+     "$ref": "#/$defs/MessageType"
+    },
+    "preview": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 200
+    },
+    "opt_out": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    },
+    "state": {
+     "type": "string",
+     "enum": [
+      "accepted",
+      "receiving_budget_reached",
+      "too_large",
+      "virus_marked",
+      "virus_not_checked",
+      "unreadable",
+      "content_missing",
+      "not_stored",
+      "of_a_sign_up"
+     ]
+    },
+    "reply_window": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "required": [
+      "open",
+      "open_until"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "open": {
+       "type": "boolean"
+      },
+      "open_until": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "format": "date-time"
+      }
+     }
+    },
+    "in_reply_to": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uuid"
+    },
+    "received_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "content": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "additionalProperties": true
+    },
+    "provider_message_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "event_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uuid"
+    },
+    "answers": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "required": [
+      "id",
+      "template",
+      "sent_at",
+      "read_at"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "template": {
+       "type": [
+        "object",
+        "null"
+       ],
+       "required": [
+        "name"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "name": {
+         "type": "string"
+        }
+       }
+      },
+      "sent_at": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "format": "date-time"
+      },
+      "read_at": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "format": "date-time"
+      }
+     }
+    },
+    "webhook_deliveries": {
+     "type": "array",
+     "maxItems": 5,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "endpoint_id",
+       "state",
+       "response_status",
+       "at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "format": "uuid"
+       },
+       "endpoint_id": {
+        "type": "string",
+        "format": "uuid"
+       },
+       "state": {
+        "type": "string",
+        "enum": [
+         "pending",
+         "delivering",
+         "succeeded",
+         "dead_lettered",
+         "cancelled"
+        ]
+       },
+       "response_status": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "at": {
+        "type": "string",
+        "format": "date-time"
+       }
+      }
+     }
+    },
+    "authentication": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "required": [
+      "dkim",
+      "spf",
+      "dmarc",
+      "spam",
+      "virus"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "dkim": {
+       "type": "string",
+       "enum": [
+        "pass",
+        "fail",
+        "none"
+       ]
+      },
+      "spf": {
+       "type": "string",
+       "enum": [
+        "pass",
+        "fail",
+        "none"
+       ]
+      },
+      "dmarc": {
+       "type": "string",
+       "enum": [
+        "pass",
+        "fail",
+        "none"
+       ]
+      },
+      "spam": {
+       "type": "string",
+       "enum": [
+        "pass",
+        "fail",
+        "none"
+       ]
+      },
+      "virus": {
+       "type": "string",
+       "enum": [
+        "pass",
+        "fail",
+        "none"
+       ]
+      }
+     }
+    },
+    "headers": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "name",
+       "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "value": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "attachments": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "name",
+       "type",
+       "size",
+       "state"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "format": "uuid"
+       },
+       "name": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "type": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "size": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 0
+       },
+       "state": {
+        "type": "string",
+        "enum": [
+         "ready",
+         "on_its_way",
+         "not_available"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "ReceivedMessageList": {
+   "type": "object",
+   "required": [
+    "data",
+    "meta"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "data": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ReceivedMessage"
+     }
+    },
+    "meta": {
+     "type": "object",
+     "required": [
+      "next_cursor"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "next_cursor": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "SendGate": {
+   "type": "string",
+   "enum": [
+    "execution",
+    "connection",
+    "addressability",
+    "window",
+    "template",
+    "catalog",
+    "flow",
+    "media",
+    "capability",
+    "consent",
+    "suppression",
+    "policy",
+    "entitlement",
+    "idempotency"
+   ]
+  },
+  "SendingDomain": {
+   "type": "object",
+   "required": [
+    "id",
+    "domain",
+    "domain_ascii",
+    "status",
+    "open_tracking",
+    "click_tracking",
+    "tracking_active",
+    "opens_not_all_counted_at",
+    "records",
+    "last_read_at",
+    "next_read_at",
+    "last_attempt",
+    "auto_check",
+    "held_elsewhere",
+    "provider_hold",
+    "meanwhile",
+    "removal_preview",
+    "created_at"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "domain": {
+     "type": "string"
+    },
+    "domain_ascii": {
+     "type": "string"
+    },
+    "status": {
+     "$ref": "#/$defs/SendingDomainStatus"
+    },
+    "open_tracking": {
+     "type": "boolean"
+    },
+    "click_tracking": {
+     "type": "boolean"
+    },
+    "tracking_active": {
+     "type": "boolean"
+    },
+    "opens_not_all_counted_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "records": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/SendingDomainRecord"
+     }
+    },
+    "last_read_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "next_read_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "last_attempt": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/SendingDomainReadAttempt"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "auto_check": {
+     "$ref": "#/$defs/SendingDomainAutoCheck"
+    },
+    "held_elsewhere": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/SendingDomainHeldElsewhere"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "claim_ends_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "provider_hold": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/SendingDomainProviderHold"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "meanwhile": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/SendingDomainSenderShared"
+      },
+      {
+       "$ref": "#/$defs/SendingDomainSenderDomain"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "removal_preview": {
+     "$ref": "#/$defs/SendingDomainRemovalPreview"
+    },
+    "confirmed": {
+     "type": "boolean"
+    },
+    "created_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "zone_file": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "left_out": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/SendingDomainRecordLeftOut"
+     }
+    },
+    "dns_commands": {
+     "$ref": "#/$defs/SendingDomainDnsCommands"
+    },
+    "galantis_checks": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/SendingDomainGalantisCheck"
+     }
+    },
+    "alignment": {
+     "$ref": "#/$defs/SendingDomainAlignment"
+    },
+    "pace": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/SendingDomainPace"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "stopped_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    }
+   }
+  },
+  "SendingDomainAlignment": {
+   "type": "object",
+   "required": [
+    "from",
+    "link_host"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "from": {
+     "$ref": "#/$defs/SendingDomainFromAlignment"
+    },
+    "link_host": {
+     "$ref": "#/$defs/SendingDomainLinkHost"
+    }
+   }
+  },
+  "SendingDomainAutoCheck": {
+   "type": "object",
+   "required": [
+    "state",
+    "next_check_at",
+    "missing"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "state": {
+     "$ref": "#/$defs/SendingDomainAutoCheckState"
+    },
+    "next_check_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "missing": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/SendingDomainRecordKey"
+     }
+    }
+   }
+  },
+  "SendingDomainAutoCheckState": {
+   "type": "string",
+   "enum": [
+    "idle",
+    "checking",
+    "not_found_yet"
+   ]
+  },
+  "SendingDomainDefaultSender": {
+   "type": "object",
+   "required": [
+    "domain_id",
+    "from_address"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "domain_id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "from_address": {
+     "type": "string"
+    }
+   }
+  },
+  "SendingDomainDnsCommands": {
+   "type": "object",
+   "required": [
+    "host",
+    "commands",
+    "reason"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "host": {
+     "$ref": "#/$defs/SendingDomainDnsHost"
+    },
+    "commands": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "items": {
+      "type": "string"
+     },
+     "minItems": 1
+    },
+    "reason": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/SendingDomainNoDnsCommands"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "SendingDomainDnsHost": {
+   "type": "string",
+   "enum": [
+    "cloudflare",
+    "godaddy",
+    "ionos",
+    "namecheap",
+    "route_53"
+   ]
+  },
+  "SendingDomainFallbackSender": {
+   "type": "object",
+   "required": [
+    "registered",
+    "address",
+    "used_today",
+    "daily_limit"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "registered": {
+     "type": "boolean"
+    },
+    "address": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "used_today": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 0
+    },
+    "daily_limit": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 0
+    }
+   }
+  },
+  "SendingDomainFromAlignment": {
+   "type": "string",
+   "enum": [
+    "aligned",
+    "once_verified",
+    "not_aligned",
+    "not_yet_known"
+   ]
+  },
+  "SendingDomainGalantisCheck": {
+   "type": "object",
+   "required": [
+    "check",
+    "state"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "check": {
+     "$ref": "#/$defs/SendingDomainGalantisCheckKey"
+    },
+    "state": {
+     "$ref": "#/$defs/SendingDomainGalantisCheckState"
+    }
+   }
+  },
+  "SendingDomainGalantisCheckKey": {
+   "type": "string",
+   "enum": [
+    "reverse_name",
+    "transport_security",
+    "one_click_unsubscribe",
+    "delivery_reports"
+   ]
+  },
+  "SendingDomainGalantisCheckState": {
+   "type": "string",
+   "enum": [
+    "passes",
+    "fails",
+    "not_yet_known"
+   ]
+  },
+  "SendingDomainHeldElsewhere": {
+   "type": "object",
+   "required": [
+    "rule",
+    "message"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "rule": {
+     "type": "string",
+     "enum": [
+      "sending_domain_held_elsewhere"
+     ]
+    },
+    "message": {
+     "type": "string"
+    }
+   }
+  },
+  "SendingDomainLinkHost": {
+   "type": "string",
+   "enum": [
+    "own_host",
+    "workspace_host"
+   ]
+  },
+  "SendingDomainList": {
+   "type": "object",
+   "required": [
+    "data",
+    "fallback_sender",
+    "suggested_domain"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "data": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/SendingDomain"
+     }
+    },
+    "fallback_sender": {
+     "$ref": "#/$defs/SendingDomainFallbackSender"
+    },
+    "default_sender": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/SendingDomainDefaultSender"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "suggested_domain": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/SendingDomainSuggestion"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   }
+  },
+  "SendingDomainNoDnsCommands": {
+   "type": "string",
+   "enum": [
+    "zone_file_only",
+    "nothing_to_add"
+   ]
+  },
+  "SendingDomainPace": {
+   "type": "object",
+   "required": [
+    "state",
+    "since",
+    "stops_at"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "state": {
+     "$ref": "#/$defs/SendingDomainPaceState"
+    },
+    "since": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "stops_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    }
+   }
+  },
+  "SendingDomainPaceState": {
+   "type": "string",
+   "enum": [
+    "first_steps",
+    "slowed",
+    "full"
+   ]
+  },
+  "SendingDomainProviderHold": {
+   "type": "object",
+   "required": [
+    "message",
+    "since"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "message": {
+     "type": "string"
+    },
+    "since": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "SendingDomainReadAttempt": {
+   "type": "string",
+   "enum": [
+    "complete",
+    "incomplete"
+   ]
+  },
+  "SendingDomainRecord": {
+   "type": "object",
+   "required": [
+    "key",
+    "type",
+    "name",
+    "fqdn",
+    "fqdn_ascii",
+    "value",
+    "state",
+    "observed",
+    "inherited_from",
+    "missing_since",
+    "checked_at"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "key": {
+     "$ref": "#/$defs/SendingDomainRecordKey"
+    },
+    "type": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "CNAME",
+      "TXT",
+      null
+     ]
+    },
+    "name": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "fqdn": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "fqdn_ascii": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "value": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "state": {
+     "$ref": "#/$defs/SendingDomainRecordState"
+    },
+    "observed": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "inherited_from": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "missing_since": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "checked_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    }
+   }
+  },
+  "SendingDomainRecordKey": {
+   "type": "string",
+   "enum": [
+    "sender_proof_1",
+    "sender_proof_2",
+    "undelivered_mail",
+    "link_address",
+    "policy"
+   ]
+  },
+  "SendingDomainRecordLeftOut": {
+   "type": "object",
+   "required": [
+    "record",
+    "why"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "record": {
+     "$ref": "#/$defs/SendingDomainRecordKey"
+    },
+    "why": {
+     "$ref": "#/$defs/SendingDomainRecordNotAdded"
+    }
+   }
+  },
+  "SendingDomainRecordNotAdded": {
+   "type": "string",
+   "enum": [
+    "not_looked_up",
+    "keep_own_policy",
+    "add_by_hand",
+    "change_by_hand",
+    "value_not_yet_known"
+   ]
+  },
+  "SendingDomainRecordState": {
+   "type": "string",
+   "enum": [
+    "not_checked",
+    "not_found",
+    "wrong_value",
+    "doubled_name",
+    "proxied",
+    "conflict",
+    "found",
+    "missing",
+    "lookup_failed",
+    "policy_present_ok",
+    "value_not_yet_known"
+   ]
+  },
+  "SendingDomainRemovalPreview": {
+   "type": "object",
+   "required": [
+    "after",
+    "scheduled_count",
+    "sent_links"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "after": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/SendingDomainSenderShared"
+      },
+      {
+       "$ref": "#/$defs/SendingDomainSenderDomain"
+      },
+      {
+       "$ref": "#/$defs/SendingDomainSenderNone"
+      }
+     ]
+    },
+    "scheduled_count": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 0
+    },
+    "sent_links": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/SendingDomainSentLinks"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "receiving_hosts": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 10,
+     "items": {
+      "type": "string"
+     }
+    },
+    "refused": {
+     "$ref": "#/$defs/SendingDomainRemovalRefused"
+    }
+   }
+  },
+  "SendingDomainRemovalRefused": {
+   "type": "object",
+   "required": [
+    "rule",
+    "message"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "rule": {
+     "type": "string",
+     "enum": [
+      "sending_domain_confirmed",
+      "sending_domain_is_default"
+     ]
+    },
+    "message": {
+     "type": "string"
+    }
+   }
+  },
+  "SendingDomainSenderDomain": {
+   "type": "object",
+   "required": [
+    "kind",
+    "domain"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "type": "string",
+     "enum": [
+      "domain"
+     ]
+    },
+    "domain": {
+     "type": "string"
+    }
+   }
+  },
+  "SendingDomainSenderNone": {
+   "type": "object",
+   "required": [
+    "kind"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "type": "string",
+     "enum": [
+      "none"
+     ]
+    }
+   }
+  },
+  "SendingDomainSenderShared": {
+   "type": "object",
+   "required": [
+    "kind",
+    "address"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "type": "string",
+     "enum": [
+      "shared"
+     ]
+    },
+    "address": {
+     "type": "string"
+    }
+   }
+  },
+  "SendingDomainSentLinks": {
+   "type": "object",
+   "required": [
+    "host",
+    "lands"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "host": {
+     "type": "string"
+    },
+    "lands": {
+     "type": "string",
+     "enum": [
+      "page",
+      "elsewhere"
+     ]
+    }
+   }
+  },
+  "SendingDomainStatus": {
+   "type": "string",
+   "enum": [
+    "setting_up",
+    "almost_ready",
+    "verified",
+    "needs_attention",
+    "galantis_fixing"
+   ]
+  },
+  "SendingDomainSuggestion": {
+   "type": "object",
+   "required": [
+    "domain",
+    "domain_ascii",
+    "store_host"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "domain": {
+     "type": "string"
+    },
+    "domain_ascii": {
+     "type": "string"
+    },
+    "store_host": {
+     "type": "string"
+    }
+   }
+  },
+  "SendingNumber": {
+   "type": "object",
+   "required": [
+    "id",
+    "channel",
+    "address",
+    "display_name",
+    "state",
+    "default"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "channel": {
+     "$ref": "#/$defs/Channel"
+    },
+    "address": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "display_name": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "state": {
+     "$ref": "#/$defs/ChannelAccountLiveness"
+    },
+    "default": {
+     "type": "boolean"
+    }
+   }
+  },
+  "SendingNumberList": {
+   "type": "object",
+   "required": [
+    "data"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "data": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/SendingNumber"
+     }
+    }
+   }
+  },
+  "SentMessage": {
+   "type": "object",
+   "required": [
+    "id",
+    "channel",
+    "to",
+    "contact_id",
+    "status",
+    "category",
+    "template",
+    "subject",
+    "reason",
+    "sender",
+    "credential_id",
+    "request_id",
+    "correlation_id",
+    "channel_account_id",
+    "created_at",
+    "scheduled_at",
+    "batch",
+    "tags",
+    "sent_with",
+    "recipient_role",
+    "copies"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "channel": {
+     "$ref": "#/$defs/MessageChannel"
+    },
+    "to": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "contact_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uuid"
+    },
+    "status": {
+     "$ref": "#/$defs/SentMessageStatus"
+    },
+    "category": {
+     "$ref": "#/$defs/MessageSendCategory"
+    },
+    "template": {
+     "oneOf": [
+      {
+       "type": "object",
+       "required": [
+        "name",
+        "language"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "language": {
+         "type": "string"
+        }
+       }
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "subject": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "reason": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/SentMessageReason"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "sender": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/SentMessageSender"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "credential_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uuid"
+    },
+    "request_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "correlation_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "channel_account_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uuid"
+    },
+    "created_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "scheduled_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "batch": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/SentMessageBatch"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "tags": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/SentMessageTag"
+     }
+    },
+    "sent_with": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uuid"
+    },
+    "recipient_role": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "to",
+      "cc",
+      "bcc",
+      null
+     ]
+    },
+    "copies": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "items": {
+      "$ref": "#/$defs/SentMessageCopy"
+     }
+    }
+   }
+  },
+  "SentMessageBatch": {
+   "type": "object",
+   "required": [
+    "id",
+    "index"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "index": {
+     "type": "integer",
+     "minimum": 0
+    }
+   }
+  },
+  "SentMessageCopy": {
+   "type": "object",
+   "required": [
+    "id",
+    "role",
+    "position"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "role": {
+     "type": "string",
+     "enum": [
+      "cc",
+      "bcc"
+     ]
+    },
+    "position": {
+     "type": "integer",
+     "minimum": 0
+    }
+   }
+  },
+  "SentMessageEvent": {
+   "type": "object",
+   "required": [
+    "event",
+    "at",
+    "gate",
+    "reason"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "event": {
+     "$ref": "#/$defs/SentMessageStep"
+    },
+    "at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "gate": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/SendGate"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "reason": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/SentMessageReason"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   }
+  },
+  "SentMessageList": {
+   "type": "object",
+   "required": [
+    "data",
+    "meta"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "data": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/SentMessage"
+     }
+    },
+    "meta": {
+     "type": "object",
+     "required": [
+      "next_cursor"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "next_cursor": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "SentMessageReason": {
+   "type": "object",
+   "required": [
+    "code",
+    "message"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "code": {
+     "$ref": "#/$defs/SentMessageReasonCode"
+    },
+    "message": {
+     "type": "string"
+    }
+   }
+  },
+  "SentMessageReasonCode": {
+   "type": "string",
+   "enum": [
+    "access_ended",
+    "address_refused",
+    "approval_declined",
+    "approval_expired",
+    "automated_reply_bound_reached",
+    "availability_unknown",
+    "capability_unavailable",
+    "capability_unknown",
+    "caption_length",
+    "cart_reply_ceiling_reached",
+    "catalog_absent",
+    "catalog_currency_mismatch",
+    "catalog_currency_unknown",
+    "catalog_degraded",
+    "catalog_item_currency_mismatch",
+    "catalog_item_currency_unknown",
+    "catalog_not_visible_or_unlinked",
+    "catalog_product_unavailable",
+    "catalog_unknown",
+    "category_mismatch",
+    "category_required",
+    "channel_account_disconnected",
+    "channel_account_not_live",
+    "channel_account_suspended",
+    "channel_not_live",
+    "checkout_link_unavailable",
+    "commerce_cards_too_few",
+    "commerce_cart_ordering_on",
+    "commerce_part_incomplete",
+    "commerce_products_over_max",
+    "commerce_rule_empty",
+    "commerce_rule_unmatched",
+    "commerce_rule_unresolved",
+    "commerce_sections_empty",
+    "compliance_topic_reserved",
+    "connection_not_connected",
+    "consent_expired",
+    "consent_missing",
+    "consent_not_confirmed",
+    "consent_proof_required",
+    "consent_revoked",
+    "contact_archived",
+    "contact_limit_reached",
+    "contact_time_zone_unknown",
+    "contact_unreachable",
+    "content_choice",
+    "content_version_language_unavailable",
+    "content_version_not_on_channel",
+    "content_version_replaced",
+    "content_version_unknown",
+    "content_version_unpublished",
+    "content_version_withdrawn",
+    "delivery_failed",
+    "display_name_not_approved",
+    "email_consent_for_another_address",
+    "email_kind_without_opt_in",
+    "email_marketing_unavailable",
+    "engagement_hold",
+    "engine_overage_cap_reached",
+    "engine_payment_held",
+    "engine_plan_limit_reached",
+    "engine_plan_terms_unstated",
+    "entitlement_expired",
+    "entitlement_limit_reached",
+    "entitlement_missing",
+    "entitlement_revoked",
+    "environment_mismatch",
+    "execution_not_owned",
+    "expired",
+    "file_name_characters",
+    "file_name_length",
+    "file_unavailable",
+    "flow_archived",
+    "flow_endpoint_unsupported",
+    "flow_version_changed_outside",
+    "flow_version_not_published",
+    "flow_version_unknown",
+    "format_not_yet_sendable",
+    "frequency_cap_reached",
+    "from_on_the_marketing_host",
+    "from_on_the_transactional_host",
+    "grant_sandbox_only",
+    "jurisdiction_entry_missing",
+    "link_refused",
+    "live_locked_unverified",
+    "marketing_on_transactional_stream",
+    "media_asset_deleted",
+    "media_kind_unsendable",
+    "media_rejected",
+    "media_unavailable",
+    "media_unknown",
+    "not_sent",
+    "not_transactional",
+    "offer_send_unavailable",
+    "onboarding_sender_daily_limit",
+    "onboarding_sender_own_address_only",
+    "onboarding_sender_paused",
+    "payment_method_problem",
+    "product_ambiguous",
+    "product_excluded",
+    "product_unavailable",
+    "rate_limited",
+    "recipient_not_accepted",
+    "recipient_suppressed",
+    "request_refused",
+    "returned_for_now",
+    "sandbox_not_provisioned",
+    "schedule_missed",
+    "send_origin_unknown",
+    "sender_changed",
+    "sender_held",
+    "sender_identity_missing",
+    "sender_not_confirmed",
+    "sender_stopped",
+    "sending_domain_unverified",
+    "service_reply_already_answered",
+    "service_reply_not_service_content",
+    "service_window_closed",
+    "signup_ended",
+    "stop_unread",
+    "stopped_before_sending",
+    "stopped_marketing",
+    "storable_text",
+    "store_not_connected",
+    "template_authentication_unsendable",
+    "template_button_unfillable",
+    "template_card_header_uncaptured",
+    "template_card_media_missing",
+    "template_changed",
+    "template_detail_missing_from_start",
+    "template_details_unfinished",
+    "template_flow_button_unread",
+    "template_header_media_missing",
+    "template_header_media_unavailable",
+    "template_header_uncaptured",
+    "template_held_from_marketing",
+    "template_name_and_language",
+    "template_not_approved",
+    "template_not_published",
+    "template_offer_code_invalid",
+    "template_offer_expired",
+    "template_parameter_key",
+    "template_parameters_mismatch",
+    "template_parameters_missing",
+    "template_send_requirement_unmet",
+    "template_title_too_long",
+    "template_title_unfilled",
+    "template_unavailable",
+    "template_unknown",
+    "template_value_is_reference",
+    "text_direction_override",
+    "text_length",
+    "too_many_products",
+    "variable_fallback_required",
+    "variable_key_unknown",
+    "variable_not_in_template",
+    "variable_not_text",
+    "variable_outside_send",
+    "variable_position_conflict",
+    "variable_reference_shape",
+    "variable_too_long",
+    "variable_unavailable",
+    "variable_unfilled",
+    "variable_value_too_long",
+    "variables_too_many",
+    "variables_without_template",
+    "verification_code_in_parameters",
+    "waiting_for_turn",
+    "waiting_for_unread_stop",
+    "whatsapp_window_closed",
+    "workspace_sends_no_transactional_mail",
+    "workspace_suspended"
+   ]
+  },
+  "SentMessageSender": {
+   "type": "object",
+   "required": [
+    "kind",
+    "id",
+    "name"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "$ref": "#/$defs/SentMessageSenderKind"
+    },
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "name": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "SentMessageSenderKind": {
+   "type": "string",
+   "enum": [
+    "api_key",
+    "ai_app",
+    "console"
+   ]
+  },
+  "SentMessageStatus": {
+   "type": "string",
+   "enum": [
+    "scheduled",
+    "waiting_for_approval",
+    "queued",
+    "sent",
+    "delivered",
+    "read",
+    "failed",
+    "canceled",
+    "refused",
+    "uncertain"
+   ]
+  },
+  "SentMessageStep": {
+   "type": "string",
+   "enum": [
+    "accepted",
+    "scheduled",
+    "waiting_for_approval",
+    "decided",
+    "queued",
+    "refused",
+    "uncertain",
+    "sent",
+    "delayed",
+    "delivered",
+    "read",
+    "clicked",
+    "bounced",
+    "complained",
+    "failed",
+    "canceled"
+   ]
+  },
+  "SentMessageTag": {
+   "type": "object",
+   "required": [
+    "name",
+    "value"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "value": {
+     "type": "string"
+    }
+   }
+  },
+  "SentMessageTimeline": {
+   "type": "object",
+   "required": [
+    "message",
+    "timeline"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "message": {
+     "$ref": "#/$defs/SentMessage"
+    },
+    "timeline": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/SentMessageEvent"
+     }
+    }
+   }
+  },
+  "StandingSuppression": {
+   "type": "object",
+   "required": [
+    "id",
+    "contact_id",
+    "channel",
+    "addresses",
+    "origin",
+    "scope",
+    "topic",
+    "since",
+    "expires_at",
+    "by",
+    "can_lift",
+    "lift_refusal"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "contact_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uuid"
+    },
+    "channel": {
+     "type": "string",
+     "enum": [
+      "whatsapp",
+      "sms",
+      "email"
+     ]
+    },
+    "addresses": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "items": {
+      "type": "string"
+     }
+    },
+    "origin": {
+     "$ref": "#/$defs/SuppressionOrigin"
+    },
+    "scope": {
+     "$ref": "#/$defs/SuppressionScope"
+    },
+    "topic": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/ConsentTopic"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "since": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "expires_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "by": {
+     "type": "object",
+     "required": [
+      "kind",
+      "name"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "kind": {
+       "$ref": "#/$defs/SuppressionSetBy"
+      },
+      "name": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    },
+    "can_lift": {
+     "type": "boolean"
+    },
+    "lift_refusal": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/SuppressionLiftRefusal"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   }
+  },
+  "SuppressionLiftRefusal": {
+   "type": "string",
+   "enum": [
+    "recipient_said_no",
+    "complained",
+    "report_unread",
+    "address_refused",
+    "imported",
+    "sending_domain_not_verified",
+    "address_refused_too_often"
+   ]
+  },
+  "SuppressionOrigin": {
+   "type": "string",
+   "enum": [
+    "hard_bounce",
+    "complaint",
+    "delivery_report",
+    "stop_message",
+    "unsubscribe",
+    "manual",
+    "import"
+   ]
+  },
+  "SuppressionScope": {
+   "type": "string",
+   "enum": [
+    "channel",
+    "topic",
+    "proactive_automated_outbound"
+   ]
+  },
+  "SuppressionSetBy": {
+   "type": "string",
+   "enum": [
+    "recipient",
+    "member",
+    "api_key",
+    "import",
+    "mail_report"
+   ]
+  },
+  "SuppressionSource": {
+   "type": "string",
+   "enum": [
+    "inbound_keyword",
+    "merchant_manual",
+    "legacy_merchant_manual",
+    "api",
+    "provider_preference",
+    "preference_centre",
+    "inbound_reply",
+    "inbound_message",
+    "mail_feedback",
+    "confirmed_sign_up",
+    "former_service"
+   ]
+  },
+  "TemplateApprovedVersion": {
+   "type": "object",
+   "required": [
+    "components",
+    "placeholders",
+    "header_placeholder",
+    "approved_at"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "components": {
+     "$ref": "#/$defs/TemplateComponents"
+    },
+    "placeholders": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/TemplatePlaceholderLabel"
+     }
+    },
+    "header_placeholder": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplatePlaceholderLabel"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "button_placeholder": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplatePlaceholderLabel"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "tracked_link_slots": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "button_index",
+       "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "button_index": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "text": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "approved_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    }
+   }
+  },
+  "TemplateCategory": {
+   "type": "string",
+   "enum": [
+    "marketing",
+    "utility",
+    "authentication"
+   ]
+  },
+  "TemplateComponent": {
+   "type": "object",
+   "required": [
+    "type"
+   ],
+   "properties": {
+    "type": {
+     "type": "string"
+    },
+    "format": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "text": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "example": {
+     "type": [
+      "object",
+      "null"
+     ]
+    },
+    "buttons": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "items": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+       "tracked": {
+        "type": "boolean"
+       }
+      }
+     }
+    }
+   }
+  },
+  "TemplateComponents": {
+   "type": "object",
+   "required": [
+    "header",
+    "body",
+    "footer",
+    "buttons",
+    "unrecognized",
+    "commerce"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "header": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplateComponent"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "body": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplateComponent"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "footer": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplateComponent"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "buttons": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplateComponent"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "unrecognized": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/TemplateComponent"
+     }
+    },
+    "commerce": {
+     "$ref": "#/$defs/CommerceComponents"
+    }
+   }
+  },
+  "TemplateCountedCopyOffer": {
+   "type": "object",
+   "required": [
+    "available",
+    "refusal",
+    "links"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "available": {
+     "type": "boolean"
+    },
+    "refusal": {
+     "oneOf": [
+      {
+       "type": "object",
+       "required": [
+        "status",
+        "code"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "status": {
+         "type": "integer"
+        },
+        "code": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/CountedCopyRefusal"
+          },
+          {
+           "type": "string"
+          }
+         ]
+        }
+       }
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "links": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "button_index",
+       "text",
+       "url",
+       "left_out"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "button_index": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "text": {
+        "type": "string"
+       },
+       "url": {
+        "type": "string"
+       },
+       "left_out": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "language",
+          "reason"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "language": {
+           "type": "string"
+          },
+          "reason": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "TemplateDetail": {
+   "type": "object",
+   "required": [
+    "id",
+    "name",
+    "language",
+    "category",
+    "status",
+    "format",
+    "rejected_reason",
+    "last_synced_at",
+    "components",
+    "send_requires",
+    "submittable",
+    "header_media_asset_id"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "name": {
+     "type": "string"
+    },
+    "display_name": {
+     "type": "string"
+    },
+    "language": {
+     "type": "string"
+    },
+    "category": {
+     "$ref": "#/$defs/TemplateCategory"
+    },
+    "status": {
+     "$ref": "#/$defs/TemplateStatus"
+    },
+    "format": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplateFormat"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "rejected_reason": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "rejection_code": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "incorrect_category",
+      "invalid_format",
+      "other",
+      null
+     ]
+    },
+    "unknown_reason": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "send_refused",
+      "unrecognised_status",
+      null
+     ]
+    },
+    "last_synced_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "created_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "components": {
+     "$ref": "#/$defs/TemplateComponents"
+    },
+    "send_requires": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "location",
+       "product_reference",
+       "offer_expiry",
+       "product_sections",
+       "product_cards"
+      ]
+     }
+    },
+    "send_limits": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplateSendLimits"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "ordering_in_channel": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/OrderingInChannel"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "usable_in": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "campaigns",
+       "automations",
+       "inbox",
+       "api"
+      ]
+     }
+    },
+    "unusable_in": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string",
+      "enum": [
+       "not_approved",
+       "send_requirement",
+       "title_unfillable",
+       "header_file_missing",
+       "link_button_placeholder",
+       "tracked_link_on_another_address",
+       "header_unfillable",
+       "parameter_format_unread",
+       "buttons_unfillable",
+       "flow_button_unread",
+       "authentication_unsendable",
+       "format_not_yet_sendable",
+       "details_unfinished",
+       "template_card_media_missing",
+       "event_detail_unfillable",
+       "api_values_needed",
+       "language_not_used"
+      ]
+     }
+    },
+    "campaign_header_refusal": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "header_file_missing",
+      "header_unfillable",
+      null
+     ]
+    },
+    "category_changed_from": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplateCategory"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "submittable": {
+     "type": "boolean"
+    },
+    "submit_blocker": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "format_not_yet_submittable",
+      "carousel_card_header_uncaptured",
+      "commerce_part_beside_untyped",
+      "commerce_part_incomplete",
+      null
+     ]
+    },
+    "hints": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "body_odd_ending"
+      ]
+     }
+    },
+    "header_media_asset_id": {
+     "oneOf": [
+      {
+       "type": "string",
+       "format": "uuid"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "header_media": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplateMediaFile"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "card_media": {
+     "type": "array",
+     "items": {
+      "oneOf": [
+       {
+        "$ref": "#/$defs/TemplateMediaFile"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "details_unfinished": {
+     "type": "boolean"
+    },
+    "link_slots": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "owned_by": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplateStarterOwner"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "link_tracking": {
+     "$ref": "#/$defs/TemplateLinkTracking"
+    },
+    "brace_text": {
+     "type": "boolean"
+    },
+    "unfinished_details": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/UnfinishedTemplateDetail"
+     }
+    },
+    "brace_text_parts": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "part",
+       "tokens"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "part": {
+        "type": "string",
+        "pattern": "^(header|body|footer|button\\.[1-9][0-9]*|card\\.[1-9][0-9]*)$"
+       },
+       "tokens": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     }
+    },
+    "test_send": {
+     "type": "object",
+     "required": [
+      "offered",
+      "refusal"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "offered": {
+       "type": "boolean"
+      },
+      "refusal": {
+       "oneOf": [
+        {
+         "$ref": "#/$defs/TemplateSurfaceRefusal"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      }
+     }
+    },
+    "placeholders": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/TemplatePlaceholderLabel"
+     }
+    },
+    "header_placeholder": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplatePlaceholderLabel"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "button_placeholder": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplatePlaceholderLabel"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "tracked_link_slots": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "button_index",
+       "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "button_index": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "text": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "destination_url": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "counted_copy_offer": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplateCountedCopyOffer"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "counted_copy": {
+     "oneOf": [
+      {
+       "type": "object",
+       "required": [
+        "id",
+        "name",
+        "language",
+        "display_name",
+        "status",
+        "languages"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "id": {
+         "type": "string",
+         "format": "uuid"
+        },
+        "name": {
+         "type": "string"
+        },
+        "language": {
+         "type": "string"
+        },
+        "display_name": {
+         "type": "string"
+        },
+        "status": {
+         "$ref": "#/$defs/TemplateStatus"
+        },
+        "languages": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "required": [
+           "id",
+           "language",
+           "status"
+          ],
+          "additionalProperties": false,
+          "properties": {
+           "id": {
+            "type": "string",
+            "format": "uuid"
+           },
+           "language": {
+            "type": "string"
+           },
+           "status": {
+            "$ref": "#/$defs/TemplateStatus"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "counted_copy_of": {
+     "oneOf": [
+      {
+       "type": "object",
+       "required": [
+        "id",
+        "display_name"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "id": {
+         "type": "string",
+         "format": "uuid"
+        },
+        "display_name": {
+         "type": "string"
+        }
+       }
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "own_link_kept": {
+     "oneOf": [
+      {
+       "type": "object",
+       "required": [
+        "kept_at",
+        "kept_by"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "kept_at": {
+         "type": "string",
+         "format": "date-time"
+        },
+        "kept_by": {
+         "oneOf": [
+          {
+           "type": "object",
+           "required": [
+            "id",
+            "name"
+           ],
+           "additionalProperties": false,
+           "properties": {
+            "id": {
+             "type": "string",
+             "format": "uuid"
+            },
+            "name": {
+             "type": "string"
+            }
+           }
+          },
+          {
+           "type": "null"
+          }
+         ]
+        }
+       }
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "usage": {
+     "$ref": "#/$defs/TemplateUsage"
+    },
+    "unreached_languages": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "language",
+       "refusals"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "language": {
+        "type": "string"
+       },
+       "refusals": {
+        "type": "integer",
+        "minimum": 1
+       }
+      }
+     }
+    },
+    "editable_in_place": {
+     "type": "boolean"
+    },
+    "edit_in_place_blocker": {
+     "oneOf": [
+      {
+       "type": "string",
+       "enum": [
+        "media_top",
+        "carousel",
+        "shopping_part",
+        "named_details",
+        "not_at_provider"
+       ]
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "edit_in_use": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplateEditInUse"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "placeholder_style": {
+     "type": "string",
+     "enum": [
+      "numbered",
+      "named"
+     ]
+    },
+    "origin": {
+     "oneOf": [
+      {
+       "type": "string",
+       "enum": [
+        "created_here",
+        "imported"
+       ]
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "built_in": {
+     "oneOf": [
+      {
+       "type": "object",
+       "required": [
+        "recipe",
+        "name"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "recipe": {
+         "type": "string"
+        },
+        "name": {
+         "type": "string"
+        }
+       }
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "builtin_fills": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "part",
+       "token",
+       "recipe",
+       "item"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "part": {
+        "type": "string",
+        "enum": [
+         "message"
+        ]
+       },
+       "token": {
+        "type": "string"
+       },
+       "recipe": {
+        "type": "string"
+       },
+       "item": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "revision": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "changes": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplatePendingEditState"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "pending_edit": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplatePendingEdit"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "approved_version": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplateApprovedVersion"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "queued_edit": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplateQueuedEdit"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "last_change_taken_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "next_change_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "submitted_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "submission": {
+     "$ref": "#/$defs/TemplateSubmission"
+    },
+    "approved_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "first_sent_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "last_sent_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "create_unanswered": {
+     "type": "boolean"
+    },
+    "header_picture_preview": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplatePicturePreview"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "content_item_version": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uuid"
+    }
+   }
+  },
+  "TemplateEditInUse": {
+   "type": "object",
+   "required": [
+    "refused",
+    "count",
+    "blockers"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "refused": {
+     "type": "boolean"
+    },
+    "count": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "blockers": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "kind",
+       "id",
+       "name",
+       "state"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "kind": {
+        "type": "string",
+        "enum": [
+         "campaign",
+         "automation",
+         "recipe",
+         "package"
+        ]
+       },
+       "id": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "state": {
+        "type": "string",
+        "enum": [
+         "draft",
+         "scheduled",
+         "sending",
+         "paused",
+         "finished",
+         "on",
+         "off"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "TemplateFormat": {
+   "type": "string",
+   "enum": [
+    "standard",
+    "carousel",
+    "whole_catalog",
+    "single_product",
+    "multi_product",
+    "copy_code",
+    "location",
+    "limited_time_offer",
+    "verification_code",
+    "product_carousel"
+   ]
+  },
+  "TemplateLinkTracking": {
+   "type": "string",
+   "enum": [
+    "tracked",
+    "static_button",
+    "body_link_only",
+    "no_link"
+   ]
+  },
+  "TemplateList": {
+   "type": "object",
+   "required": [
+    "data",
+    "last_synced_at",
+    "details_unfinished_count"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "data": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/TemplateSummary"
+     }
+    },
+    "product_carousel_offered": {
+     "type": "boolean"
+    },
+    "cart_reply_live": {
+     "type": "boolean"
+    },
+    "details_unfinished_count": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "other_languages_count": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "last_synced_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    }
+   }
+  },
+  "TemplateMediaFile": {
+   "type": "object",
+   "required": [
+    "id",
+    "file_name",
+    "mime_type",
+    "byte_size",
+    "in_library"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "file_name": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "mime_type": {
+     "type": "string"
+    },
+    "byte_size": {
+     "type": "integer"
+    },
+    "in_library": {
+     "type": "boolean"
+    }
+   }
+  },
+  "TemplatePendingEdit": {
+   "type": "object",
+   "required": [
+    "components",
+    "placeholders",
+    "header_placeholder",
+    "state",
+    "reason",
+    "refused_at",
+    "sent_at",
+    "base_revision",
+    "revision",
+    "saved_at",
+    "saved_by_member_id"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "components": {
+     "$ref": "#/$defs/TemplateComponents"
+    },
+    "placeholders": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/TemplatePlaceholderLabel"
+     }
+    },
+    "header_placeholder": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplatePlaceholderLabel"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "button_placeholder": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplatePlaceholderLabel"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "tracked_link_slots": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "button_index",
+       "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "button_index": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "text": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "state": {
+     "$ref": "#/$defs/TemplatePendingEditState"
+    },
+    "reason": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "refused_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "sent_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "base_revision": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "revision": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "saved_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "saved_by_member_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uuid"
+    },
+    "scheduled_for": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    }
+   }
+  },
+  "TemplatePendingEditState": {
+   "type": "string",
+   "enum": [
+    "not_sent",
+    "checking",
+    "not_shown",
+    "unconfirmed",
+    "refused",
+    "in_review",
+    "rejected"
+   ]
+  },
+  "TemplatePicturePreview": {
+   "type": "object",
+   "required": [
+    "url",
+    "expires_at"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "expires_at": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "TemplatePlaceholderLabel": {
+   "type": "object",
+   "required": [
+    "token",
+    "label",
+    "picked"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "token": {
+     "type": "string"
+    },
+    "label": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 60
+    },
+    "picked": {
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 255
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "text": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 60
+    },
+    "fallback": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 60
+    }
+   }
+  },
+  "TemplateQueuedEdit": {
+   "type": "object",
+   "required": [
+    "components",
+    "placeholders",
+    "header_placeholder",
+    "button_placeholder",
+    "tracked_link_slots",
+    "base_revision",
+    "revision",
+    "saved_at",
+    "saved_by_member_id"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "components": {
+     "$ref": "#/$defs/TemplateComponents"
+    },
+    "placeholders": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/TemplatePlaceholderLabel"
+     }
+    },
+    "header_placeholder": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplatePlaceholderLabel"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "button_placeholder": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplatePlaceholderLabel"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "tracked_link_slots": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "button_index",
+       "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "button_index": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "text": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "base_revision": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "revision": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "saved_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "saved_by_member_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uuid"
+    }
+   }
+  },
+  "TemplateSendLimits": {
+   "type": "object",
+   "required": [
+    "products"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "products": {
+     "type": "object",
+     "required": [
+      "min",
+      "max"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "min": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "max": {
+       "type": "integer",
+       "minimum": 1
+      }
+     }
+    }
+   }
+  },
+  "TemplateStarterOwner": {
+   "type": "object",
+   "required": [
+    "starter_key"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "automation_id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "starter_key": {
+     "$ref": "#/$defs/AutomationStarterKey"
+    }
+   }
+  },
+  "TemplateStatus": {
+   "type": "string",
+   "enum": [
+    "draft",
+    "pending",
+    "approved",
+    "rejected",
+    "paused",
+    "disabled",
+    "deleted",
+    "unknown"
+   ]
+  },
+  "TemplateSubmission": {
+   "type": "object",
+   "required": [
+    "outcome",
+    "details",
+    "documentation_key",
+    "docs_url"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "outcome": {
+     "$ref": "#/$defs/TemplateSubmissionOutcome"
+    },
+    "details": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ErrorDetail"
+     }
+    },
+    "documentation_key": {
+     "type": "string"
+    },
+    "docs_url": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uri"
+    }
+   }
+  },
+  "TemplateSubmissionOutcome": {
+   "type": "string",
+   "enum": [
+    "accepted",
+    "refused",
+    "unanswered",
+    "not_sent"
+   ]
+  },
+  "TemplateSummary": {
+   "type": "object",
+   "required": [
+    "id",
+    "name",
+    "language",
+    "category",
+    "status",
+    "format",
+    "rejected_reason",
+    "last_synced_at",
+    "send_requires"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "name": {
+     "type": "string"
+    },
+    "display_name": {
+     "type": "string"
+    },
+    "language": {
+     "type": "string"
+    },
+    "category": {
+     "$ref": "#/$defs/TemplateCategory"
+    },
+    "status": {
+     "$ref": "#/$defs/TemplateStatus"
+    },
+    "format": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplateFormat"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "rejected_reason": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "rejection_code": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "incorrect_category",
+      "invalid_format",
+      "other",
+      null
+     ]
+    },
+    "unknown_reason": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "send_refused",
+      "unrecognised_status",
+      null
+     ]
+    },
+    "last_synced_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "created_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "send_requires": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "location",
+       "product_reference",
+       "offer_expiry",
+       "product_sections",
+       "product_cards"
+      ]
+     }
+    },
+    "send_limits": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplateSendLimits"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "ordering_in_channel": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/OrderingInChannel"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "usable_in": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "campaigns",
+       "automations",
+       "inbox",
+       "api"
+      ]
+     }
+    },
+    "unusable_in": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string",
+      "enum": [
+       "not_approved",
+       "send_requirement",
+       "title_unfillable",
+       "header_file_missing",
+       "link_button_placeholder",
+       "tracked_link_on_another_address",
+       "header_unfillable",
+       "parameter_format_unread",
+       "buttons_unfillable",
+       "flow_button_unread",
+       "authentication_unsendable",
+       "format_not_yet_sendable",
+       "details_unfinished",
+       "template_card_media_missing",
+       "event_detail_unfillable",
+       "api_values_needed",
+       "language_not_used"
+      ]
+     }
+    },
+    "campaign_header_refusal": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "header_file_missing",
+      "header_unfillable",
+      null
+     ]
+    },
+    "category_changed_from": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplateCategory"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "changes": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplatePendingEditState"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "details_unfinished": {
+     "type": "boolean"
+    },
+    "link_slots": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "owned_by": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/TemplateStarterOwner"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "link_tracking": {
+     "$ref": "#/$defs/TemplateLinkTracking"
+    },
+    "brace_text": {
+     "type": "boolean"
+    },
+    "next_change_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "scheduled_for": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time"
+    },
+    "content_item_version": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uuid"
+    }
+   }
+  },
+  "TemplateSurfaceRefusal": {
+   "type": "string",
+   "enum": [
+    "not_approved",
+    "send_requirement",
+    "title_unfillable",
+    "header_file_missing",
+    "link_button_placeholder",
+    "tracked_link_on_another_address",
+    "header_unfillable",
+    "parameter_format_unread",
+    "buttons_unfillable",
+    "flow_button_unread",
+    "authentication_unsendable",
+    "format_not_yet_sendable",
+    "details_unfinished",
+    "template_card_media_missing",
+    "event_detail_unfillable",
+    "api_values_needed",
+    "language_not_used"
+   ]
+  },
+  "TemplateUsage": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "campaigns": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "name",
+       "language"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "format": "uuid"
+       },
+       "name": {
+        "type": "string"
+       },
+       "language": {
+        "type": "string"
+       },
+       "live": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "automations": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "format": "uuid"
+       },
+       "name": {
+        "type": "string"
+       },
+       "live": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "recipes": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "key",
+       "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "key": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "live": {
+        "type": "boolean"
+       }
+      }
+     }
+    }
+   }
+  },
+  "UnfinishedTemplateDetail": {
+   "type": "object",
+   "required": [
+    "part",
+    "token",
+    "label",
+    "reason"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "part": {
+     "type": "string",
+     "enum": [
+      "title",
+      "message"
+     ]
+    },
+    "token": {
+     "type": "string"
+    },
+    "label": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "reason": {
+     "type": "string",
+     "enum": [
+      "unnamed",
+      "by_each_send"
+     ]
+    }
+   }
+  },
+  "VerdictCode": {
+   "type": "string",
+   "enum": [
+    "unknown_contact",
+    "suppressed_channel",
+    "suppressed_proactive",
+    "suppressed_topic",
+    "agent_reply",
+    "signup_waits",
+    "service_automation_reply",
+    "service_reply_window_closed",
+    "service_reply_no_inbound",
+    "service_reply_foreign_inbound",
+    "service_reply_not_service_content",
+    "service_reply_already_answered",
+    "service_topic",
+    "consented",
+    "imported_with_attestation",
+    "synced_opt_in",
+    "stated_yes",
+    "no_consent",
+    "no_channel_opt_in",
+    "consent_revoked",
+    "consent_expired",
+    "unverified_consent"
+   ]
+  },
+  "VerdictOutcome": {
+   "type": "string",
+   "enum": [
+    "allowed",
+    "denied"
+   ]
+  },
+  "VerificationCode": {
+   "type": "object",
+   "required": [
+    "code_expires_in_minutes",
+    "security_notice",
+    "delivery"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "code_expires_in_minutes": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "security_notice": {
+     "type": "boolean"
+    },
+    "delivery": {
+     "type": "string",
+     "enum": [
+      "copy"
+     ]
+    }
+   }
+  },
+  "WebhookEndpoint": {
+   "type": "object",
+   "required": [
+    "id",
+    "url",
+    "description",
+    "state",
+    "status_reason",
+    "event_names",
+    "created_at",
+    "updated_at"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "description": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "state": {
+     "$ref": "#/$defs/WebhookEndpointState"
+    },
+    "status_reason": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "merchant_paused",
+      "credential_revoked",
+      "credential_expired",
+      "credential_held",
+      "consecutive_dead_letters",
+      "owner_removed",
+      "owner_demoted",
+      null
+     ]
+    },
+    "event_names": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "created_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "updated_at": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "WebhookEndpointCreateRequest": {
+   "type": "object",
+   "required": [
+    "url",
+    "event_names"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "url": {
+     "type": "string",
+     "format": "uri",
+     "maxLength": 2048
+    },
+    "description": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 200
+    },
+    "event_names": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 62,
+     "uniqueItems": true,
+     "items": {
+      "type": "string"
+     }
+    },
+    "environment": {
+     "type": "string",
+     "enum": [
+      "production",
+      "sandbox"
+     ]
+    }
+   }
+  },
+  "WebhookEndpointState": {
+   "type": "string",
+   "enum": [
+    "active",
+    "paused",
+    "disabled_failing"
+   ]
+  },
+  "WebhookPayloadMessageBouncedV1": {
+   "type": "object",
+   "required": [
+    "id",
+    "event",
+    "version",
+    "occurred_at",
+    "data"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "event": {
+     "type": "string",
+     "const": "message.bounced"
+    },
+    "version": {
+     "type": "integer",
+     "const": 1
+    },
+    "occurred_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "data": {
+     "$ref": "#/$defs/EventDataMessageBouncedV1"
+    }
+   }
+  },
+  "WebhookPayloadMessageClickedV1": {
+   "type": "object",
+   "required": [
+    "id",
+    "event",
+    "version",
+    "occurred_at",
+    "data"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "event": {
+     "type": "string",
+     "const": "message.clicked"
+    },
+    "version": {
+     "type": "integer",
+     "const": 1
+    },
+    "occurred_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "data": {
+     "$ref": "#/$defs/EventDataMessageClickedV1"
+    }
+   }
+  },
+  "WebhookPayloadMessageComplainedV1": {
+   "type": "object",
+   "required": [
+    "id",
+    "event",
+    "version",
+    "occurred_at",
+    "data"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "event": {
+     "type": "string",
+     "const": "message.complained"
+    },
+    "version": {
+     "type": "integer",
+     "const": 1
+    },
+    "occurred_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "data": {
+     "$ref": "#/$defs/EventDataMessageComplainedV1"
+    }
+   }
+  },
+  "WebhookPayloadMessageDeliveredV1": {
+   "type": "object",
+   "required": [
+    "id",
+    "event",
+    "version",
+    "occurred_at",
+    "data"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "event": {
+     "type": "string",
+     "const": "message.delivered"
+    },
+    "version": {
+     "type": "integer",
+     "const": 1
+    },
+    "occurred_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "data": {
+     "$ref": "#/$defs/EventDataMessageDeliveredV1"
+    }
+   }
+  },
+  "WebhookPayloadMessageDeliveredV2": {
+   "type": "object",
+   "required": [
+    "id",
+    "event",
+    "version",
+    "occurred_at",
+    "data"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "event": {
+     "type": "string",
+     "const": "message.delivered"
+    },
+    "version": {
+     "type": "integer",
+     "const": 2
+    },
+    "occurred_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "data": {
+     "$ref": "#/$defs/EventDataMessageDeliveredV2"
+    }
+   }
+  },
+  "WebhookPayloadMessageFailedV1": {
+   "type": "object",
+   "required": [
+    "id",
+    "event",
+    "version",
+    "occurred_at",
+    "data"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "event": {
+     "type": "string",
+     "const": "message.failed"
+    },
+    "version": {
+     "type": "integer",
+     "const": 1
+    },
+    "occurred_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "data": {
+     "$ref": "#/$defs/EventDataMessageFailedV1"
+    }
+   }
+  },
+  "WebhookPayloadMessageFailedV2": {
+   "type": "object",
+   "required": [
+    "id",
+    "event",
+    "version",
+    "occurred_at",
+    "data"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "event": {
+     "type": "string",
+     "const": "message.failed"
+    },
+    "version": {
+     "type": "integer",
+     "const": 2
+    },
+    "occurred_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "data": {
+     "$ref": "#/$defs/EventDataMessageFailedV2"
+    }
+   }
+  },
+  "WebhookPayloadMessageReceivedV2": {
+   "type": "object",
+   "required": [
+    "id",
+    "event",
+    "version",
+    "occurred_at",
+    "data"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "event": {
+     "type": "string",
+     "const": "message.received"
+    },
+    "version": {
+     "type": "integer",
+     "const": 2
+    },
+    "occurred_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "data": {
+     "$ref": "#/$defs/EventDataMessageReceivedV2"
+    }
+   }
+  },
+  "WebhookPayloadMessageReceivedV3": {
+   "type": "object",
+   "required": [
+    "id",
+    "event",
+    "version",
+    "occurred_at",
+    "data"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "event": {
+     "type": "string",
+     "const": "message.received"
+    },
+    "version": {
+     "type": "integer",
+     "const": 3
+    },
+    "occurred_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "data": {
+     "$ref": "#/$defs/EventDataMessageReceivedV3"
+    }
+   }
+  },
+  "WebhookPayloadMessageRefusedV1": {
+   "type": "object",
+   "required": [
+    "id",
+    "event",
+    "version",
+    "occurred_at",
+    "data"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "event": {
+     "type": "string",
+     "const": "message.refused"
+    },
+    "version": {
+     "type": "integer",
+     "const": 1
+    },
+    "occurred_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "data": {
+     "$ref": "#/$defs/EventDataMessageRefusedV1"
+    }
+   }
+  }
+ }
+}

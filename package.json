@@ -1,0 +1,59 @@
+{
+  "name": "@galantis/piece-galantis-engine",
+  "version": "1.0.0",
+  "description": "Galantis Engine for Activepieces: send email and WhatsApp, and start a flow when a message is delivered, bounces or is answered.",
+  "keywords": [
+    "activepieces",
+    "activepieces-piece",
+    "email",
+    "whatsapp",
+    "galantis"
+  ],
+  "homepage": "https://www.galantis.com/engine/activepieces",
+  "bugs": {
+    "url": "https://github.com/GalantisHQ/flows-galantis-engine/issues",
+    "email": "support@galantis.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GalantisHQ/flows-galantis-engine.git"
+  },
+  "author": "Galantis (https://www.galantis.com)",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "./build/index.js",
+  "files": [
+    "build/index.js",
+    "build/THIRD-PARTY-LICENSES.txt"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "prepack": "npm run build",
+    "test": "npm run build && node --test --test-concurrency=1 \"test/*.test.js\"",
+    "spoil": "node test/spoil.js",
+    "live": "npm run build && node test/live.js"
+  },
+  "devDependencies": {
+    "@activepieces/pieces-framework": "0.32.0",
+    "@activepieces/shared": "0.95.1",
+    "@types/node": "24.10.1",
+    "ajv": "8.21.0",
+    "axios": "1.23.0",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.2"
+  },
+  "overrides": {
+    "zod": "4.6.7",
+    "nanoid": "3.3.18",
+    "deepmerge-ts": "8.0.0",
+    "semver": "7.8.6",
+    "expr-eval": "npm:expr-eval-fork@3.0.3",
+    "axios": "1.23.0"
+  }
+}
