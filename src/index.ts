@@ -13,7 +13,7 @@ import { messageReceived } from './lib/triggers/message-received';
 
 export const galantisEngine = createPiece({
   displayName: 'Galantis Engine',
-  description: 'Send email and WhatsApp, and start a flow when somebody answers',
+  description: 'Send email and WhatsApp, and start a flow when a message is delivered or bounces',
   auth: galantisEngineAuth,
   minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://www.galantis.com/engine/integrations/galantis-engine.png',

@@ -1,7 +1,7 @@
 {
   "name": "@galantis/piece-galantis-engine",
-  "version": "1.0.0",
-  "description": "Galantis Engine for Activepieces: send email and WhatsApp, and start a flow when a message is delivered, bounces or is answered.",
+  "version": "1.0.1",
+  "description": "Galantis Engine for Activepieces: send email and WhatsApp, and start a flow when a message is delivered or bounces.",
   "keywords": [
     "activepieces",
     "activepieces-piece",

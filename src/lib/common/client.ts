@@ -3,7 +3,7 @@ import { Agent } from 'node:https';
 
 export const API = 'https://api.engine.galantis.com/api/v1';
 /** What this piece calls itself on each call. The version is that of package.json: a test holds them the same. */
-export const CLIENT = 'activepieces/1.0.0';
+export const CLIENT = 'activepieces/1.0.1';
 
 /** The name of a field in the piece, by the name it has in the API. */
 const FIELDS: Record<string, string> = {

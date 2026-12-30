@@ -6,14 +6,14 @@
 
 [Guide for Activepieces](https://www.galantis.com/engine/activepieces) · [Documentation](https://www.galantis.com/engine/docs) · [Get an API key](https://console.engine.galantis.com/sign-up)
 
-The [Activepieces](https://www.activepieces.com) piece of [Galantis Engine](https://www.galantis.com/engine), one API for email and WhatsApp. You send from your own domain or your own number, and start a flow when a message is delivered, bounces or is answered.
+The [Activepieces](https://www.activepieces.com) piece of [Galantis Engine](https://www.galantis.com/engine), one API for email and WhatsApp. You send from your own domain or your own number, and start a flow when a message is delivered, an email bounces, or a person answers on WhatsApp. Receiving email opens soon.
 
 ## Install it
 
 In Activepieces, open **Platform Admin**, **Pieces**, **Install Piece**, leave **Package Type** on **NPM Registry** and fill in:
 
 - Piece name: `@galantis/piece-galantis-engine`
-- Piece version: `1.0.0`
+- Piece version: `1.0.1`
 
 You need Activepieces 0.88.2 or higher.
 
@@ -21,14 +21,14 @@ You need Activepieces 0.88.2 or higher.
 
 | Trigger | Starts when |
 | --- | --- |
-| New Answer or Message | a person writes to you, by email or on WhatsApp |
+| New Answer or Message | a person writes to you on WhatsApp. By email: opens soon |
 | Message Delivered | an email or a WhatsApp message was delivered |
 | Email Bounced | an email came back |
 
 | Action | What it does |
 | --- | --- |
 | Send Email | sends an email to one person, with files, labels and a time of your choice |
-| Reply to Email | answers an email that came in, in the same conversation |
+| Reply to Email | answers an email that came in, in the same conversation. Opens soon |
 | Send WhatsApp Template | sends an approved template; its details become fields of the form |
 | Send WhatsApp Text | answers in your own words, for 24 hours after the person wrote to you |
 | Find Message | finds a message you sent, with its status now |
@@ -50,7 +50,6 @@ Take a key with full access from [API keys](https://console.engine.galantis.com/
 - **Errors say what to do**, with the field, in the words of the API. A key that does not work, a missing right, a full plan and a used reference are said in the words of the screen.
 - **Triggers check the signature.** Each flow has a webhook endpoint of its own, made when you turn the flow on and deleted when you turn it off. A project has 1 endpoint on Free, 5 on Pro, 10 on Scale and 25 on Volume, sandbox and production together, so that is how many flows can start on an event. A call that is not signed by us, or was signed more than a day ago, starts nothing. When Activepieces hands on no raw body, the piece reads the event back from the API and does not believe the call.
 - **Test Trigger shows your last events.** Before the first one it gives an example with the same fields, and says that it is one.
-- **An out of office reply starts nothing and gets no answer**, unless you ask for it.
 - **The key goes only to our API**, and only when its certificate is valid.
 
 ## The number a WhatsApp message leaves from
