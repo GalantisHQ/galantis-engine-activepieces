@@ -1,4 +1,10 @@
+[![Galantis Engine for Activepieces](https://raw.githubusercontent.com/GalantisHQ/galantis-engine-activepieces/main/.github/cover.png)](https://www.galantis.com/engine/activepieces)
+
 # Galantis Engine for Activepieces
+
+[![npm version](https://img.shields.io/npm/v/@galantis/piece-galantis-engine?label=npm&color=143cff)](https://www.npmjs.com/package/@galantis/piece-galantis-engine) [![License: MIT](https://img.shields.io/badge/license-MIT-143cff)](LICENSE)
+
+[Guide for Activepieces](https://www.galantis.com/engine/activepieces) · [Documentation](https://www.galantis.com/engine/docs) · [Get an API key](https://console.engine.galantis.com/sign-up)
 
 The [Activepieces](https://www.activepieces.com) piece of [Galantis Engine](https://www.galantis.com/engine), one API for email and WhatsApp. You send from your own domain or your own number, and start a flow when a message is delivered, bounces or is answered.
 
@@ -69,4 +75,13 @@ npm pack --dry-run    # what goes into the package
 
 `test/contract.json` is a cut of the API contract. The stand-in holds each request and each answer against it.
 
-Questions: support@galantis.com
+## Documentation and help
+
+- [Galantis Engine for Activepieces](https://www.galantis.com/engine/activepieces): how it works, with examples
+- [Documentation](https://www.galantis.com/engine/docs) and [every error with its fix](https://www.galantis.com/engine/messaging/errors)
+- For AI assistants and coding agents: [llms.txt](https://www.galantis.com/engine/llms.txt). Every page of the documentation is also there as Markdown: add `.md` to its address
+- Questions: support@galantis.com, or [an issue on GitHub](https://github.com/GalantisHQ/galantis-engine-activepieces/issues)
+
+## License
+
+[MIT](LICENSE). Galantis is a trade name of DigiFist BV, Antwerp, Belgium. Activepieces is a trademark of its owner. This piece is made by Galantis, not by Activepieces.
